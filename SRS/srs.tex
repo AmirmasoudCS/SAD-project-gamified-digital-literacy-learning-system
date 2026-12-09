@@ -1242,84 +1242,91 @@ service is temporarily unavailable. & Low \\
 
 \subsubsection{Data Requirements}
 
-The system is expected to maintain the following categories of data:
+The system shall maintain the following categories of data:
 
 \begin{itemize}
-    \item User account and role information.
-    \item Learning unit information and content.
-    \item Mission definitions and mission versions.
-    \item Mission questions, activities, and predefined answers.
-    \item Success criteria and feedback definitions.
-    \item Learning path stages and prerequisite relationships.
-    \item Learner mission attempts and submitted answers.
-    \item Attempt timestamps, attempt numbers, and hints used.
-    \item Learner progress and skill achievement records.
-    \item Points, badges, and reward allocation records.
-    \item Remedial activity definitions and recommendation rules.
-\end{itemize}
+    \item \textbf{DATA-001:} The system shall maintain user account and role information.
 
-The system shall associate each mission attempt with the relevant mission
-version and evaluation criteria.
+    \item \textbf{DATA-002:} The system shall maintain learning unit information and educational content.
+
+    \item \textbf{DATA-003:} The system shall maintain mission definitions and their versions.
+
+    \item \textbf{DATA-004:} The system shall maintain mission questions, activities, and predefined answers.
+
+    \item \textbf{DATA-005:} The system shall maintain success criteria and feedback definitions for mission activities.
+
+    \item \textbf{DATA-006:} The system shall maintain learning path stages and their prerequisite relationships.
+
+    \item \textbf{DATA-007:} The system shall maintain learner mission attempts and submitted answers.
+
+    \item \textbf{DATA-008:} The system shall maintain attempt timestamps, attempt numbers, and the number of hints used.
+
+    \item \textbf{DATA-009:} The system shall maintain learner progress and skill achievement records.
+
+    \item \textbf{DATA-010:} The system shall maintain points, badges, and reward allocation records.
+
+    \item \textbf{DATA-011:} The system shall maintain remedial activity definitions and recommendation rules.
+
+    \item \textbf{DATA-012:} The system shall associate each mission attempt with the relevant mission version and evaluation criteria used at the time of submission.
+\end{itemize}
 
 \subsubsection{Business Rules}
 
+The system shall enforce the following business rules:
+
 \begin{enumerate}
-    \item A learner may repeat a mission for learning purposes.
+    \item \textbf{BR-001:} A learner may repeat a mission for learning purposes.
 
-    \item Repeated attempts shall not generate unlimited points or duplicate
-    badges.
+    \item \textbf{BR-002:} Repeated attempts shall not generate unlimited points or duplicate badges.
 
-    \item The same reward event shall not be processed more than once.
+    \item \textbf{BR-003:} The same reward event shall not be processed more than once.
 
-    \item Educational success shall be recorded separately from game score.
+    \item \textbf{BR-004:} Educational success shall be recorded separately from game score.
 
-    \item A learning stage with a prerequisite shall remain locked until
-    the required criterion is satisfied.
+    \item \textbf{BR-005:} A learning stage with a prerequisite shall remain locked until the required learning criterion is satisfied.
 
-    \item Points earned in other activities shall not replace a required
-    learning prerequisite.
+    \item \textbf{BR-006:} Points earned in other activities shall not replace a required learning prerequisite.
 
-    \item Viewing educational content shall record study status but shall
-    not automatically establish skill achievement.
+    \item \textbf{BR-007:} Viewing educational content shall record study status but shall not automatically establish skill achievement.
 
-    \item Each remedial activity shall be connected to a specific skill
-    or error category.
+    \item \textbf{BR-008:} Each remedial activity shall be connected to a specific skill or error category.
 
-    \item The system shall use predefined rules to recommend remedial
-    activities.
+    \item \textbf{BR-009:} The system shall use predefined rules to recommend remedial activities.
 
-    \item A single incorrect answer shall not automatically be treated
-    as conclusive evidence of a learning difficulty.
+    \item \textbf{BR-010:} A single incorrect answer shall not automatically be treated as conclusive evidence of a learning difficulty.
 
-    \item Historical attempts shall remain associated with the mission
-    version and evaluation criteria used at the time of submission.
+    \item \textbf{BR-011:} Historical attempts shall remain associated with the mission version and evaluation criteria used at the time of submission.
 
-    \item Access to private learner records and reports shall be limited
-    to authorized roles.
+    \item \textbf{BR-012:} Access to private learner records and reports shall be limited to authorized roles.
 \end{enumerate}
 
 \subsubsection{Out-of-Scope Requirements}
 
-The following capabilities are explicitly outside the required scope of
-the proposed system:
+The following capabilities are explicitly outside the required scope of the proposed system:
 
 \begin{itemize}
-    \item Payment processing.
-    \item A reward store or marketplace.
-    \item Online chat or messaging between users.
-    \item Live competitions or real-time leaderboards.
-    \item Social network integration.
-    \item Analysis or modification of real user accounts.
-    \item Modification of real device or application settings.
-    \item Submission of real-world evidence or screenshots as a mission
-    requirement.
-    \item AI-based evaluation of unrestricted free-form answers.
-    \item A complete multi-course educational platform beyond the three
-    required digital literacy topics.
+    \item \textbf{OOS-001:} Payment processing.
+
+    \item \textbf{OOS-002:} A reward store or marketplace.
+
+    \item \textbf{OOS-003:} Online chat or messaging between users.
+
+    \item \textbf{OOS-004:} Live competitions or real-time leaderboards.
+
+    \item \textbf{OOS-005:} Social network integration.
+
+    \item \textbf{OOS-006:} Analysis or modification of real user accounts.
+
+    \item \textbf{OOS-007:} Modification of real device or application settings.
+
+    \item \textbf{OOS-008:} Submission of real-world evidence or screenshots as a mission requirement.
+
+    \item \textbf{OOS-009:} AI-based evaluation of unrestricted free-form answers.
+
+    \item \textbf{OOS-010:} A complete multi-course educational platform beyond the three required digital literacy topics.
 \end{itemize}
 
-The use of AI tools by the project team during analysis and design is
-separate from the capabilities of the proposed system.
+The use of AI tools by the project team during analysis and design is separate from the capabilities of the proposed system.
 
 % ==================================================
 % APPENDIX A
