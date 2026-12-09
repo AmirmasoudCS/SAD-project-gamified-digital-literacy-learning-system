@@ -1,3 +1,99 @@
+#!/usr/bin/env python3
+"""
+Record an AI/LLM activity for the System Analysis and Design project.
+
+Run from the project root:
+    python record_prompt.py
+
+The script creates prompts/records/ and writes one Markdown file per activity.
+No third-party packages are required.
+"""
+
+from datetime import date
+from pathlib import Path
+import re
+import textwrap
+
+ROOT = Path(__file__).resolve().parent
+PROMPTS_DIR = ROOT / "prompts"
+RECORDS_DIR = PROMPTS_DIR / "records"
+
+
+def ask(label, default=None):
+    suffix = f" [{default}]" if default else ""
+    value = input(f"{label}{suffix}: ").strip()
+    return value or (default or "")
+
+
+def ask_multiline(label):
+    print(f"\n{label}")
+    print("Paste/type the text below. Enter a line containing only END to finish.")
+    lines = []
+    while True:
+        try:
+            line = input()
+        except EOFError:
+            break
+        if line.strip() == "END":
+            break
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def slug(value):
+    value = re.sub(r"[^A-Za-z0-9_-]+", "-", value.strip())
+    return value.strip("-_").lower() or "activity"
+
+
+def ensure_readme():
+    PROMPTS_DIR.mkdir(parents=True, exist_ok=True)
+    RECORDS_DIR.mkdir(parents=True, exist_ok=True)
+    readme = PROMPTS_DIR / "README.md"
+    if not readme.exists():
+        readme.write_text(textwrap.dedent("""\
+            # LLM / AI usage records
+
+            This folder contains the team's records of significant AI-assisted activities.
+
+            - `records/`: one Markdown file per activity.
+            - `evidence/`: optional full conversation exports, screenshots, or supporting files.
+
+            Keep the original prompt and relevant model response accurate. Do not rewrite them
+            as if they were the team's own words. Record the team's independent review and
+            decision separately. Avoid including passwords, private personal data, or API keys.
+
+            For the Phase 1 report, prepare at least one main activity record for each required
+            book chapter (Chapters 4, 5, and 6 in the course guide). A single activity may include
+            several prompt/response exchanges. Attach or reference the readable full conversation
+            as evidence when required by the instructor.
+            """), encoding="utf-8")
+    (PROMPTS_DIR / "evidence").mkdir(exist_ok=True)
+
+
+def main():
+    ensure_readme()
+    print("\n=== AI / LLM Activity Recorder ===")
+    print("Record one meaningful activity, not every trivial message.\n")
+
+    activity_id = ask("Activity ID (e.g. LLM-CH5-001)")
+    if not activity_id:
+        activity_id = f"LLM-{date.today().strftime('%Y%m%d')}-001"
+
+    chapter = ask("Related chapter / phase (e.g. Chapter 5)")
+    activity_title = ask("Short activity title")
+    activity_date = ask("Date", date.today().isoformat())
+    tool = ask("AI tool (e.g. ChatGPT, Gemini, Claude)")
+    model = ask("Model name/version (if visible; otherwise write 'Not displayed')", "Not displayed")
+    driver = ask("Team member who led this activity")
+    reviewer = ask("Team member who reviewed the result")
+
+    objective = ask_multiline("1) What were you trying to accomplish?")
+    initial_view = ask_multiline(
+        "2) What was the team's initial understanding / proposed approach BEFORE using AI?"
+    )
+    inputs = ask_multiline(
+        "3) What context/material did you provide to the AI? Mention document names or versions."
+    )
 
     exchanges = []
     while True:

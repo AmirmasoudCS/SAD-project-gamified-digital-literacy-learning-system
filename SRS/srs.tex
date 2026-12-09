@@ -1,372 +1,1488 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=1.7cm]{geometry}
-\usepackage[T1]{fontenc}
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+% Packages
+% --------------------------------------------------
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{array,tabularx,longtable,booktabs}
-\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{setspace}
 \usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
 \usepackage{fancyhdr}
-\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
-\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
-\renewcommand{\arraystretch}{1.18}
-\pagestyle{fancy}\fancyhf{}\lhead{GGLS SRS -- Final}\rhead{\thepage}
+
+% --------------------------------------------------
+% Page and document formatting
+% --------------------------------------------------
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\onehalfspacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist[itemize]{leftmargin=1.5em}
+\setlist[enumerate]{leftmargin=1.8em}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black,
+    pdftitle={Software Requirements Specification - Gamified Digital Literacy Learning System},
+    pdfauthor={System Analysis and Design Project Team}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Software Requirements Specification}
+\rhead{Digital Literacy Learning System}
+\cfoot{\thepage}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+% --------------------------------------------------
+% Custom column types
+% --------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% --------------------------------------------------
+% Document
+% --------------------------------------------------
 \begin{document}
-\begin{titlepage}\centering\vspace*{2cm}
-{\Large\bfseries SOFTWARE REQUIREMENTS SPECIFICATION\par}\vspace{0.8cm}
-{\LARGE\bfseries Gamified German Learning System (GGLS)\par}\vspace{1cm}
-{\large Final SRS -- Phase 1\par}
-Version 1.0 \quad | \quad 9 December 2026\par\vspace{1cm}
-System Analysis and Design -- Shahrekord University\par\vfill
-\fcolorbox{red!70!black}{red!5}{\parbox{0.9\textwidth}{\textbf{SCOPE APPROVAL REQUIRED:} The supplied course brief defines a digital-literacy system. This document adapts the SRS to German language learning at the user's request. Obtain instructor approval before submission.}}
+
+% --------------------------------------------------
+% Title Page
+% --------------------------------------------------
+\begin{titlepage}
+    \centering
+
+    \vspace*{2cm}
+
+    {\Large Shahrekord University\par}
+    \vspace{0.4cm}
+    {\large Department of Computer Engineering\par}
+
+    \vspace{2cm}
+
+    {\Huge\bfseries Software Requirements Specification\par}
+
+    \vspace{0.8cm}
+
+    {\LARGE Gamified Digital Literacy Learning System\par}
+
+    \vspace{1.5cm}
+
+    {\large System Analysis and Design Project\par}
+
+    \vspace{1.5cm}
+
+    \begin{tabular}{rl}
+        \textbf{Course:} & System Analysis and Design \\
+        \textbf{Instructor:} & Dr. Leila Samimi Dehkordi \\
+        \textbf{Semester:} & 2025--2026 \\
+        \textbf{Document Version:} & 1.0 \\
+        \textbf{Document Status:} & Initial SRS Draft \\
+    \end{tabular}
+
+    \vfill
+
+    {\large Shahrekord, Iran\par}
+    {\large December 2026\par}
+
 \end{titlepage}
-\section{1. Introduction}
-\subsection{1.1 Purpose}
-This Software Requirements Specification (SRS) defines the requirements for the proposed Gamified German Learning System (GGLS). It is intended to provide a shared, reviewable description of the system for the student project team, course instructor, and anyone evaluating the analysis and design deliverables. It identifies the system boundary, users, external interfaces, functional behavior, quality requirements, constraints, assumptions, and business rules. It is a requirements baseline for subsequent domain modeling, architecture design, and use-case analysis; it is not an implementation specification.
 
-\subsection{1.2 Scope}
-The proposed product is a digital platform that helps learners study German through short learning units, a structured learning journey, scenario-based quests, practice activities, progress feedback, and game mechanics. Learners can follow a level-based path, complete weekly and monthly challenges, earn experience points (XP) and badges, unlock subsequent content when prerequisites are met, and optionally compare their activity through periodic leaderboards.
+\tableofcontents
+\newpage
 
-The initial project scope assumes a German-learning pathway focused on beginner content (approximately CEFR A1–A2), with the content structure designed so that additional levels can be added later. Learning activities may cover vocabulary, grammar, reading, and listening comprehension where answers can be evaluated using predefined rules. The system records attempts and learning progress and can recommend targeted remedial practice after defined error patterns.
+% ==================================================
+% 1. INTRODUCTION
+% ==================================================
 
-The following are outside the proposed initial scope: live classes, real-time multiplayer competition, public chat or direct messaging, payments or a reward marketplace, social-network integration, unrestricted AI grading of free-form answers, automated pronunciation assessment, and integration with external language-certification services. These exclusions keep the project focused on analysis and design rather than a production-scale language-learning service.
+\section{Introduction}
 
-IMPORTANT SCOPE APPROVAL NOTE: The supplied course project definition specifies a digital-literacy system, not a German-learning system. It requires the shared learning domains of account protection, privacy, and suspicious-message/information recognition. This SRS intentionally adapts the system concept to German learning at the user's request. The topic change must be approved by the course instructor before this document is treated as compliant with the assignment. The required SRS structure and documentation practices are retained, but the German-learning domain is not supported by the supplied assignment brief.
+\subsection{Purpose}
 
-\subsection{1.3 Definitions, Acronyms, and Abbreviations}
-\small\begin{longtable}{|p{0.24\textwidth}|p{0.68\textwidth}|}
-\hline
-\textbf{Term} & \textbf{Definition}\\ \hline
-\endfirsthead
-\textbf{Term} & \textbf{Definition}\\ \hline
-\endhead
-GGLS & Gamified German Learning System.\\ \hline
-Learner & A registered user who studies content and completes learning activities.\\ \hline
-Teacher / Content Author & A user who creates, edits, organizes, and publishes learning content and quests.\\ \hline
-System Administrator & A user who manages accounts, roles, and general system settings.\\ \hline
-Learning Path / Journey & An ordered or dependency-based sequence of learning units and quests.\\ \hline
-Learning Unit & A short content item with a learning objective, explanation, examples, and key points.\\ \hline
-Quest & A learning mission consisting of a context or goal and one or more activities.\\ \hline
-Attempt & One submitted response or completed activity instance for a quest activity.\\ \hline
-Remedial Practice & A targeted practice activity linked to a specific skill or error category.\\ \hline
-XP & Experience points awarded according to defined game rules.\\ \hline
-Badge & A digital achievement awarded when a defined condition is satisfied.\\ \hline
-Streak & A count of consecutive calendar days on which the learner completes the defined minimum learning activity.\\ \hline
-CEFR & Common European Framework of Reference for Languages.\\ \hline
-Leaderboard & A ranked presentation of eligible learners based on a defined score and time period.\\ \hline
-\end{longtable}\normalsize
-\subsection{1.4 References}
+The purpose of this Software Requirements Specification (SRS) document is to
+describe the functional and non-functional requirements of the Gamified Digital
+Literacy Learning System.
+
+The system is intended to support university students in developing practical
+digital literacy skills through short educational materials, scenario-based
+missions, automated feedback, and gamification mechanisms.
+
+This document defines the system's scope, users, major capabilities, external
+interfaces, functional requirements, quality requirements, constraints, and
+assumptions. It provides a shared reference for the analysis and design of the
+proposed system.
+
+The document is intended for the project team, course instructor, and other
+stakeholders who need to understand or evaluate the proposed system.
+
+The project focuses on analysis and design. Implementation of the software is
+not a mandatory deliverable.
+
+\subsection{Scope}
+
+The Gamified Digital Literacy Learning System is an educational platform
+designed to help university students improve their ability to make appropriate
+decisions in common digital situations.
+
+The system combines short learning units with hypothetical missions. Learners
+study relevant content, respond to scenario-based questions or configure
+options in simulated environments, receive feedback, and track their learning
+progress.
+
+The educational scope is restricted to the following three topics:
+
+\begin{enumerate}
+    \item \textbf{Account Protection:}
+    Selecting appropriate passwords, understanding multi-factor
+    authentication, and responding appropriately to signs of unauthorized
+    account access.
+
+    \item \textbf{Privacy:}
+    Making appropriate decisions about sharing personal information,
+    configuring privacy settings, and evaluating application permissions.
+
+    \item \textbf{Suspicious Messages and Information:}
+    Recognizing fraudulent messages and suspicious links, and checking the
+    credibility of information sources before resharing information.
+\end{enumerate}
+
+At least one sample mission is defined for each of these three topics.
+A complete educational course is not required.
+
+The system provides the following main capabilities:
+
 \begin{itemize}
-\item Digital\_Literacy\_Project.docx, Shahrekord University, System Analysis and Design, project definition, first semester 1405–1406 (2026–2027). Used to identify the original course-project scope, roles, process patterns, constraints, and expected deliverables.
-\item Phase1\_Guide\_LLM\_Report.docx, Shahrekord University, Phase 1 project guide. Used for the required SRS organization based on IEEE Std 830-1998 / the course textbook's Figure 5-4, requirement IDs, prioritization, measurable quality requirements, and documentation expectations.
-\item IEEE Std 830-1998, Recommended Practice for Software Requirements Specifications. Referenced because the supplied Phase 1 guide explicitly requests this structure.
+    \item Managing short educational units and scenario-based missions.
+    \item Defining learning objectives, acceptable answers, and success criteria.
+    \item Evaluating learner decisions using predefined rules.
+    \item Providing immediate or appropriately timed educational feedback.
+    \item Recording mission attempts and learner progress.
+    \item Recommending remedial activities based on predefined error rules.
+    \item Awarding points and skill badges according to explicit rules.
+    \item Unlocking learning stages when their prerequisites are satisfied.
+    \item Providing teachers with educational progress reports.
 \end{itemize}
-\subsection{1.5 Overview}
-Section 2 describes the product context, major functions, user characteristics, constraints, and assumptions. Section 3 specifies external interfaces, functional requirements, performance requirements, design constraints, software quality attributes, and other requirements. Requirement priorities use the MoSCoW scale defined in Section 3.2. The appendices provide sample quests, initial game rules, and open questions that should be resolved by the project team and instructor.
 
-\section{2. Overall Description}
-\subsection{2.1 Product Perspective}
-GGLS is a standalone educational information system for learners and content staff. It manages learning content, the learning path, quests and attempts, progress records, game rewards, periodic challenges, leaderboards, and teacher-facing progress reports. In the proposed initial scope, the system does not depend on a third-party learning management system or external social platform. Any deployment-specific integrations remain undecided.
+All accounts, messages, links, application interfaces, and other situations
+presented in missions are hypothetical and simulated.
 
-\subsubsection{2.1.1 System Interfaces}
-The system provides user-facing functions for learners, teachers/content authors, and administrators. Internal logical interfaces are expected between content management, learning-path management, activity evaluation, progress tracking, gamification, leaderboard calculation, and reporting responsibilities. These are conceptual responsibilities; no particular software architecture or technology is mandated by this SRS.
+The system does not interact with real user accounts, social media platforms,
+or device settings.
 
-\subsubsection{2.1.2 User Interfaces}
+\subsection{Definitions, Acronyms, and Abbreviations}
+
+\begin{longtable}{L{4cm} L{10cm}}
+\toprule
+\textbf{Term} & \textbf{Definition} \\
+\midrule
+Digital Literacy & The ability to use digital technologies and information
+responsibly, safely, and effectively. \\
+
+Mission & A hypothetical scenario containing one or more questions or
+activities through which a learner demonstrates a particular skill. \\
+
+Learning Unit & A short educational section containing a learning objective,
+explanation, example, and key points. \\
+
+Learning Path & An ordered collection of learning units and missions with
+defined prerequisites and progress states. \\
+
+Remedial Activity & An additional learning activity recommended when a learner
+repeatedly demonstrates a specific error or skill gap. \\
+
+Mission Attempt & A recorded instance of a learner completing or submitting
+a mission activity. \\
+
+Success Criterion & A predefined condition used to determine whether a
+learner has demonstrated the required skill in a mission. \\
+
+Gamification & The use of game-related elements, such as points, badges, and
+progression, in an educational environment. \\
+
+MFA & Multi-Factor Authentication. \\
+
+SRS & Software Requirements Specification. \\
+
+RBAC & Role-Based Access Control. \\
+\bottomrule
+\end{longtable}
+
+\subsection{References}
+
+The following documents are used as the primary references for this SRS:
+
+\begin{enumerate}
+    \item Digital Literacy Project Specification, System Analysis and Design
+    Course, Shahrekord University, 2025--2026.
+
+    \item Phase 1 Guide for the LLM-Assisted Project Report, System Analysis
+    and Design Course, Shahrekord University.
+
+    \item IEEE Std 830-1998, Recommended Practice for Software Requirements
+    Specifications. Used as a structural reference for organizing this
+    document.
+\end{enumerate}
+
+\subsection{Overview}
+
+The remainder of this document is organized as follows:
+
 \begin{itemize}
-\item Learner interface: registration/sign-in, dashboard, learning journey map, unit content, quest/activity screens, feedback, progress view, rewards collection, challenges, and leaderboards.
-\item Teacher interface: content and quest authoring, prerequisite and evaluation-rule configuration, publishing controls, and learner/progress reports.
-\item Administrator interface: user and role management and general configuration.
-\item The interface should use clear language, consistent navigation, readable German text and translations where appropriate, and visible status indicators for locked, available, in-progress, completed, and remedial activities.
+    \item Section 2 describes the overall product context, major functions,
+    user characteristics, constraints, and assumptions.
+    \item Section 3 specifies the external interfaces, functional
+    requirements, performance requirements, design constraints, software
+    quality attributes, and other requirements.
 \end{itemize}
-\subsubsection{2.1.3 Hardware Interfaces}
-No dedicated hardware interface is required. The system is expected to be accessed through a general-purpose device with a supported web browser. Microphone-based pronunciation evaluation and specialized language-learning hardware are outside the initial scope.
 
-\subsubsection{2.1.4 Software Interfaces}
-The system requires a supported web browser and an operating environment capable of rendering the user interface. The initial scope does not require integration with external dictionaries, translation services, speech-recognition services, payment providers, social networks, or external identity providers. If audio listening exercises are included, audio files are treated as learning-content assets managed by the system.
+% ==================================================
+% 2. OVERALL DESCRIPTION
+% ==================================================
 
-\subsubsection{2.1.5 Communications Interfaces}
-The system requires network communication between the client interface and the application service in a deployed multi-user environment. The communication protocol, hosting environment, and notification delivery channel are not prescribed at the requirements stage. Real-time multiplayer communication is not required.
+\section{Overall Description}
 
-\subsubsection{2.1.6 Memory}
-The system must persist user profiles, roles, learning content, content versions, learning-path structure, prerequisites, activities, attempts, evaluation outcomes, feedback, progress, XP transactions, badges, streak records, challenge participation, leaderboard-period results, and audit-relevant reward records. Exact storage technology and capacity are design decisions.
+\subsection{Product Perspective}
 
-\subsubsection{2.1.7 Operations}
+The proposed system is a standalone educational platform intended to support
+digital literacy learning in a university environment.
+
+It combines educational content, scenario-based activities, rule-based
+evaluation, learner progress tracking, and gamification.
+
+The system is conceptually divided into the following major areas:
+
 \begin{itemize}
-\item Learners use the system to study units, complete quests, review feedback, perform remedial practice, and inspect progress and rewards.
-\item Teachers create and maintain learning content and assessment rules and review learning reports.
-\item Administrators manage accounts, roles, and general settings.
-\item The system calculates progress and rewards after relevant activity events and refreshes weekly and monthly leaderboard results according to defined period boundaries.
-\item Routine maintenance, backup, recovery, and deployment procedures must be defined during design; no 24/7 service commitment is assumed for the student project.
+    \item User and Role Management
+    \item Learning Content Management
+    \item Mission Management
+    \item Learning Path Management
+    \item Mission Evaluation and Feedback
+    \item Remedial Activity Management
+    \item Gamification and Rewards
+    \item Progress Tracking and Reporting
 \end{itemize}
-\subsubsection{2.1.8 Site Adaptation Requirements}
-The system should support configurable language-learning content and should not hard-code lesson text, translations, or quest definitions into the user interface. Date and time boundaries used for streaks, weekly challenges, and monthly leaderboards must use a documented system time zone. The initial content language is German; interface language and translation policy remain project decisions.
 
-\subsection{2.2 Product Functions}
+These areas represent logical responsibilities. They do not prescribe a
+specific programming language, framework, database, or deployment platform.
+
+\subsubsection{System Interfaces}
+
+The system provides interfaces for learners, teachers, and system
+administrators.
+
+Learners interact with the platform to access educational content, complete
+missions, receive feedback, request hints, perform remedial activities, and
+review their progress.
+
+Teachers interact with the platform to create and manage learning units and
+missions, define evaluation criteria, configure remedial rules, and review
+educational reports.
+
+System administrators manage user accounts, roles, and general system
+settings.
+
+No external educational platform or social network integration is required
+by the project specification.
+
+\subsubsection{User Interfaces}
+
+The system is expected to provide a clear and accessible user interface.
+
+The learner interface should provide:
+
 \begin{itemize}
-\item Account and role management for learners, teachers/content authors, and administrators.
-\item Creation, editing, versioning, and publication of short German learning units and quests.
-\item Organization of content into levels, topics, learning paths, and prerequisite relationships.
-\item Presentation of practice activities such as multiple choice, matching, ordering, and controlled fill-in-the-blank questions.
-\item Automatic evaluation of supported response types and delivery of answer-specific educational feedback.
-\item Recording of attempts, scores, timestamps, hints used, and activity outcomes.
-\item Rule-based remedial practice recommendations linked to skills or error categories.
-\item Tracking of learning progress, unit completion, skill progress, and journey status.
-\item Gamification through XP, levels, badges, streaks, unlockable stages, weekly challenges, monthly challenges, and periodic leaderboards.
-\item Teacher reporting on learner progress, difficult activities, common errors, and challenge participation.
+    \item A dashboard showing the learner's current progress.
+    \item A learning path with available, completed, and locked stages.
+    \item Short educational content pages.
+    \item Scenario-based mission screens.
+    \item Questions with predefined answer options.
+    \item Simulated settings interfaces when required by a mission.
+    \item Feedback and hint presentation.
+    \item Points, badges, and skill progression information.
 \end{itemize}
-\subsection{2.3 User Characteristics}
-\small\begin{longtable}{|p{0.24\textwidth}|p{0.68\textwidth}|}
-\hline
-\textbf{User role} & \textbf{Characteristics and needs}\\ \hline
-\endfirsthead
-\textbf{User role} & \textbf{Characteristics and needs}\\ \hline
-\endhead
-Learner & May have little or no prior German knowledge. Needs clear instructions, short sessions, immediate understandable feedback, visible progress, and activities suitable for beginner-level language skills. May use the system regularly but in short study sessions.\\ \hline
-Teacher / Content Author & Has sufficient German-language and teaching knowledge to define learning objectives, content, accepted answers, evaluation criteria, feedback, prerequisites, and remedial activities. Needs authoring and reporting functions.\\ \hline
-System Administrator & Has basic operational knowledge and is responsible for user accounts, role assignment, and general system settings. Does not necessarily create language-learning content.\\ \hline
-\end{longtable}\normalsize
-\subsection{2.4 Constraints}
+
+The teacher interface should provide:
+
 \begin{itemize}
-\item This is an analysis-and-design university project; implementation is not a mandatory deliverable.
-\item The initial scope is limited to a manageable beginner German pathway and rule-evaluable activities.
-\item Automatic evaluation is limited to response formats with predefined accepted answers or deterministic rules. Unrestricted essay grading and AI-based evaluation are not required.
-\item A single incorrect answer must not automatically be treated as proof that a learner has not learned a skill; remedial recommendations must follow explicit rules, such as repeated errors in a skill category.
-\item A stage with prerequisites may only be unlocked after its defined learning-success condition is met; accumulated XP alone cannot bypass a learning prerequisite.
-\item Repeated attempts may be allowed, but reward rules must prevent duplicate or unlimited reward farming.
-\item Published-content changes must not make historical attempts ambiguous; each attempt must be associated with the content version used.
-\item Learner records, reports, and leaderboard visibility must be restricted according to role and privacy settings.
-\item The project topic must be approved by the instructor because the supplied assignment brief defines a different mandatory domain.
+    \item Learning unit and mission management.
+    \item Mission creation and editing facilities.
+    \item Configuration of acceptable answers and success criteria.
+    \item Configuration of remedial activity rules.
+    \item Learner progress and mission performance reports.
 \end{itemize}
-\subsection{2.5 Assumptions and Dependencies}
+
+The administrator interface should provide user, role, and general
+configuration management.
+
+The exact visual design and screen layout will be determined during the
+design phase.
+
+\subsubsection{Hardware Interfaces}
+
+No specialized hardware interface is required.
+
+The system is expected to be accessible through commonly available computing
+devices capable of running a modern web browser.
+
+The system does not require direct access to cameras, microphones, sensors,
+or other device hardware.
+
+\subsubsection{Software Interfaces}
+
+The system is expected to operate through a modern web browser.
+
+No specific browser, operating system, database management system, or
+programming language is mandated by the project specification.
+
+The system may use an appropriate data storage solution to maintain user
+accounts, educational content, mission definitions, attempts, progress,
+rewards, and reports.
+
+Any specific technology selection is a design decision rather than a
+mandatory requirement of this SRS.
+
+\subsubsection{Communications Interfaces}
+
+The system is expected to support communication between the user interface
+and the application services through an appropriate application communication
+mechanism.
+
+If deployed as a web application, communication should use standard web
+communication protocols.
+
+The system does not require real-time chat, live competition, or social
+network communication.
+
+\subsubsection{Memory Constraints}
+
+The project specification does not define a fixed memory or storage limit.
+
+The system should manage educational content, mission definitions, learner
+attempt records, progress information, and reward records without unnecessary
+duplication.
+
+Detailed infrastructure and storage requirements will be determined during
+the design and deployment stages.
+
+\subsubsection{Operations}
+
+The system supports the following operational activities:
+
 \begin{itemize}
-\item The instructor approves German language learning as a replacement for the digital-literacy domain.
-\item The initial learning journey targets approximately CEFR A1–A2. Exact level coverage and curriculum sequencing will be agreed by the team.
-\item Teachers or the project team provide and validate German learning content, accepted answers, translations, and feedback.
-\item Users have access to a device with a modern web browser and an internet connection when using the deployed system.
-\item Weekly and monthly periods are calculated using one configured time zone and documented calendar boundaries.
-\item Leaderboard participation is opt-in or uses a learner-selected display name; the team must decide the final privacy policy.
-\item The system uses rule-based evaluation and recommendations in the initial scope; an AI component is not assumed.
-\item Audio content may be provided as static learning assets for listening exercises, but automatic speech recognition is not assumed.
+    \item Learners access the platform and follow their learning paths.
+    \item Teachers create, edit, and publish educational materials and
+    missions.
+    \item The system evaluates mission submissions and records results.
+    \item The system updates progress and applies reward rules.
+    \item The system recommends remedial activities according to predefined
+    conditions.
+    \item Teachers review reports and improve educational materials.
+    \item Administrators manage users, roles, and general settings.
 \end{itemize}
-\section{3. Specific Requirements}
-\subsection{3.1 External Interface Requirements}
-\subsubsection{3.1.1 User Interface Requirements}
-\small\begin{longtable}{|p{0.10\textwidth}|p{0.48\textwidth}|p{0.10\textwidth}|p{0.22\textwidth}|}
-\hline
-\textbf{ID} & \textbf{Interface requirement} & \textbf{Priority} & \textbf{Source / rationale}\\ \hline
-\endfirsthead
-\textbf{ID} & \textbf{Interface requirement} & \textbf{Priority} & \textbf{Source / rationale}\\ \hline
-\endhead
-UI-01 & The learner interface shall display the learner's current level, overall journey progress, available next activities, and recently earned rewards on a dashboard. & Must & Proposed product scope.\\ \hline
-UI-02 & The learning journey interface shall distinguish locked, available, in-progress, completed, and remedial activities using both text labels and visual indicators. & Must & Prerequisite and progress rules.\\ \hline
-UI-03 & The activity interface shall display the prompt, response options or input field, available hints, and a clear submission action. & Must & Learning activity workflow.\\ \hline
-UI-04 & The result interface shall show whether the submitted response met the defined success criterion and provide feedback relevant to the selected or entered answer. & Must & Feedback requirement.\\ \hline
-UI-05 & The gamification interface shall show XP earned, current level, badges, streak status, and active challenge progress. & Should & Gamification scope.\\ \hline
-UI-06 & The leaderboard interface shall identify the ranking period (weekly or monthly), score basis, and the learner's own position when eligible. & Should & Periodic competition feature.\\ \hline
-UI-07 & The teacher interface shall provide forms for editing learning objectives, content, activities, accepted answers, feedback, prerequisites, and reward rules. & Must & Teacher authoring workflow.\\ \hline
-\end{longtable}\normalsize
-\subsubsection{3.1.2 Hardware Interfaces}
-No specialized hardware interface is required in the initial scope. The system shall be usable through a general-purpose device and supported browser. Microphone access is not required.
 
-\subsubsection{3.1.3 Software Interfaces}
-\small\begin{longtable}{|p{0.10\textwidth}|p{0.48\textwidth}|p{0.10\textwidth}|p{0.22\textwidth}|}
-\hline
-\textbf{ID} & \textbf{Software interface requirement} & \textbf{Priority} & \textbf{Source / rationale}\\ \hline
-\endfirsthead
-\textbf{ID} & \textbf{Software interface requirement} & \textbf{Priority} & \textbf{Source / rationale}\\ \hline
-\endhead
-SWI-01 & The system shall operate through a supported modern web browser without requiring a dedicated desktop application. & Must & Project assumption.\\ \hline
-SWI-02 & If listening activities are included, the system shall present audio assets associated with the relevant learning activity. & Should & Optional content type; no external service assumed.\\ \hline
-SWI-03 & The system shall not require external social-network, payment, or language-certification service integration in the initial scope. & Must & Scope constraint.\\ \hline
-\end{longtable}\normalsize
-\subsubsection{3.1.4 Communications Interfaces}
-The deployed system shall exchange user requests and application responses over a network connection. No real-time communication channel, chat service, or live multiplayer protocol is required. Specific protocols and security mechanisms are to be selected during architecture design.
+The system is intended for normal use during university learning activities.
+No specialized operational schedule is prescribed.
 
-\subsection{3.2 Functional Requirements}
-Priority scale: Must = essential for the proposed minimum system; Should = important but can be deferred if project scope is constrained; Could = useful enhancement; Won't (this release) = explicitly excluded from the initial scope. Priorities are the project team's estimates, not priorities elicited from an actual customer.
+\subsubsection{Site Adaptation Requirements}
 
-\small\begin{longtable}{|p{0.10\textwidth}|p{0.48\textwidth}|p{0.10\textwidth}|p{0.22\textwidth}|}
-\hline
-\textbf{ID} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Source / rationale}\\ \hline
-\endfirsthead
-\textbf{ID} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Source / rationale}\\ \hline
-\endhead
-FR-01 & The system shall allow a learner to create an account, sign in, sign out, and access only the functions permitted by the learner role. & Must & Learner access.\\ \hline
-FR-02 & The system shall allow an administrator to create, deactivate, and update user accounts and assign authorized roles. & Must & Administration.\\ \hline
-FR-03 & The system shall allow a teacher/content author to create and edit a learning unit containing a title, learning objective, explanation, examples, key points, level, and topic. & Must & Learning-unit structure.\\ \hline
-FR-04 & The system shall allow a teacher/content author to create a quest containing a title, learning goal, scenario or instruction, one or more activities, and completion criteria. & Must & Quest structure.\\ \hline
-FR-05 & The system shall allow a teacher/content author to define accepted answers, evaluation rules, and answer-specific feedback for each supported activity. & Must & Assessment configuration.\\ \hline
-FR-06 & The system shall validate that required content, activities, accepted answers, feedback, and evaluation criteria are present before a quest can be published. & Must & Publication completeness check.\\ \hline
-FR-07 & The system shall allow a teacher/content author to save a quest as a draft, edit it, and publish it when validation succeeds. & Must & Authoring workflow.\\ \hline
-FR-08 & The system shall associate each published quest and learning unit with a version identifier. & Must & Historical attempt integrity.\\ \hline
-FR-09 & The system shall allow a teacher/content author to organize learning units and quests into levels, topics, and a learning journey. & Must & Learning-path management.\\ \hline
-FR-10 & The system shall allow a teacher/content author to define prerequisites for a quest or journey stage. & Must & Unlock conditions.\\ \hline
-FR-11 & The system shall display the learner's learning journey and the status of each activity or stage. & Must & Learner progress view.\\ \hline
-FR-12 & The system shall determine which activities are available to a learner based on prerequisite conditions and the learner's recorded results. & Must & Journey progression.\\ \hline
-FR-13 & The system shall prevent a learner from starting a locked activity unless its prerequisites are satisfied or an authorized rule explicitly permits access. & Must & Prerequisite enforcement.\\ \hline
-FR-14 & The system shall present a learning unit's objective, explanation, examples, and key points before or alongside its related practice activity. & Must & Learning content experience.\\ \hline
-FR-15 & The system shall support multiple-choice activities with one or more predefined answer options. & Must & Deterministic activity type.\\ \hline
-FR-16 & The system shall support matching or ordering activities in which the learner arranges predefined items according to a correct relationship or sequence. & Should & Practice variety.\\ \hline
-FR-17 & The system shall support controlled fill-in-the-blank activities with predefined accepted answers and documented answer normalization rules. & Should & Practice variety; deterministic grading.\\ \hline
-FR-18 & The system shall allow the learner to submit an answer or activity result and shall reject incomplete or invalid submissions with an explanatory message. & Must & Attempt submission.\\ \hline
-FR-19 & The system shall evaluate each submitted response against the activity's published evaluation rule and accepted answer set. & Must & Automatic evaluation.\\ \hline
-FR-20 & The system shall display feedback corresponding to the learner's result and, where configured, to the selected or entered answer. & Must & Educational feedback.\\ \hline
-FR-21 & The system shall record each attempt with the learner identifier, activity and content version, submitted response, result, timestamp, attempt number, and hints used. & Must & Attempt history.\\ \hline
-FR-22 & The system shall allow a learner to retry an activity when the activity's retry policy permits it. & Must & Practice and retry.\\ \hline
-FR-23 & The system shall allow a teacher/content author to associate remedial activities with a specific skill, topic, or error category. & Must & Targeted remediation.\\ \hline
-FR-24 & The system shall recommend a remedial activity when a configured rule is satisfied, such as repeated errors in the same skill category within a defined attempt window. & Must & Rule-based remedial practice.\\ \hline
-FR-25 & The system shall return the learner to the relevant point in the learning journey after remedial practice and shall record the remedial result. & Must & Remediation flow.\\ \hline
-FR-26 & The system shall update the learner's activity, unit, topic, and journey progress after an attempt is evaluated. & Must & Progress tracking.\\ \hline
-FR-27 & The system shall distinguish educational success (meeting a learning criterion) from game score or XP earned. & Must & Separate learning and game outcomes.\\ \hline
-FR-28 & The system shall award XP according to configurable rules associated with eligible learning activities and outcomes. & Must & Core gamification.\\ \hline
-FR-29 & The system shall prevent the same eligible completion event from awarding the same reward more than once. & Must & Duplicate reward prevention.\\ \hline
-FR-30 & The system shall apply a defined reward policy to repeated attempts so that retries cannot generate unlimited XP for the same activity. & Must & Reward-farming prevention.\\ \hline
-FR-31 & The system shall award a badge when the learner satisfies its configured achievement condition and shall record the award event. & Should & Achievement system.\\ \hline
-FR-32 & The system shall update the learner's game level when the learner reaches the configured XP threshold for that level. & Should & Progression mechanics.\\ \hline
-FR-33 & The system shall track a learner's consecutive-day learning streak according to a documented daily-completion rule and configured time zone. & Should & Habit formation.\\ \hline
-FR-34 & The system shall unlock the next journey stage only when its required learning-success prerequisites are satisfied; XP alone shall not bypass them. & Must & Learning integrity.\\ \hline
-FR-35 & The system shall allow a teacher/content author or authorized administrator to define weekly and monthly challenges with a goal, eligibility period, completion condition, and reward rule. & Should & Periodic challenges.\\ \hline
-FR-36 & The system shall display each active challenge's goal, remaining period, learner progress, and completion status. & Should & Challenge participation.\\ \hline
-FR-37 & The system shall calculate weekly and monthly leaderboard scores using a documented scoring rule and the eligible activity records within the relevant period. & Could & Periodic leaderboard.\\ \hline
-FR-38 & The system shall display a weekly or monthly leaderboard only to users permitted by the leaderboard visibility policy and shall identify the relevant period. & Could & Privacy-aware competition.\\ \hline
-FR-39 & The system shall allow a learner to control whether their display name appears on public or cohort leaderboards, subject to the configured participation policy. & Could & Privacy choice; policy to be finalized.\\ \hline
-FR-40 & The system shall provide the teacher with reports showing learner progress, completion rates, activity outcomes, and common error categories for a selected period or learning unit. & Should & Learning oversight.\\ \hline
-FR-41 & The system shall allow the teacher to identify activities with unusually high failure or retry rates from the available reports. & Should & Difficult-content identification.\\ \hline
-FR-42 & The system shall allow the teacher to revise learning content, evaluation rules, prerequisites, and remedial mappings without altering the historical content version associated with existing attempts. & Must & Content maintenance and traceability.\\ \hline
-FR-43 & The system shall retain a record of reward allocations sufficient to explain why and when XP or a badge was awarded. & Must & Reward traceability.\\ \hline
-FR-44 & The system shall allow learners to review their own attempt history, progress, earned badges, and completed challenges. & Should & Learner transparency.\\ \hline
-\end{longtable}\normalsize
-Note: FR-16, FR-17, FR-31 to FR-33, and FR-35 to FR-39 are proposed extensions for the German-learning concept. They are not specified by the supplied digital-literacy project brief. Their inclusion is a team design proposal and should be confirmed after topic approval.
+The project specification does not require adaptation to a specific physical
+site or institution-specific infrastructure.
 
-\subsection{3.3 Performance Requirements}
-\small\begin{longtable}{|p{0.10\textwidth}|p{0.48\textwidth}|p{0.10\textwidth}|p{0.22\textwidth}|}
-\hline
-\textbf{ID} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Verification criterion}\\ \hline
-\endfirsthead
-\textbf{ID} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Verification criterion}\\ \hline
-\endhead
-PER-01 & For a normal learner action under the assumed load of up to 100 concurrent active users, 95\% of page or screen requests shall complete within 3 seconds, excluding initial network download of large audio assets. & Should & Test with representative pages and 100 concurrent simulated users; measure server response plus rendered response under a documented test environment.\\ \hline
-PER-02 & For a submitted rule-evaluable activity under the assumed load, 95\% of evaluation requests shall return a result within 2 seconds. & Should & Run at least 100 representative submissions under the stated concurrent-user load and measure request-to-result time.\\ \hline
-PER-03 & A learner's progress, attempt, and reward records shall be updated consistently before the system confirms successful submission. & Must & Verify that a confirmed submission has a corresponding persisted attempt and any eligible progress/reward transaction.\\ \hline
-PER-04 & Weekly and monthly leaderboard results shall be refreshed at least once every 24 hours and recalculated at the end of each period. & Could & Inspect leaderboard update timestamps and verify period-close calculation.\\ \hline
-\end{longtable}\normalsize
-The load figures above are provisional project assumptions for making the requirements testable. They are not stated in the supplied assignment documents and should be revised if the instructor or project team defines a different expected scale.
+The system should be configurable for use by a university or educational
+center.
 
-\subsection{3.4 Design Constraints}
-\small\begin{longtable}{|p{0.10\textwidth}|p{0.48\textwidth}|p{0.10\textwidth}|p{0.22\textwidth}|}
-\hline
-\textbf{ID} & \textbf{Constraint} & \textbf{Priority} & \textbf{Rationale}\\ \hline
-\endfirsthead
-\textbf{ID} & \textbf{Constraint} & \textbf{Priority} & \textbf{Rationale}\\ \hline
-\endhead
-DC-01 & The system shall be designed as a browser-accessible application; a native mobile application is not required in the initial scope. & Must & Project scope assumption.\\ \hline
-DC-02 & The system shall use rule-based evaluation for the activity types included in the initial release; unrestricted AI grading shall not be required. & Must & Manageable evaluation scope.\\ \hline
-DC-03 & Learning success and gamification score shall be represented as separate outcomes in the requirements and domain model. & Must & Educational integrity.\\ \hline
-DC-04 & The design shall preserve the content version used by each historical attempt. & Must & Traceability.\\ \hline
-DC-05 & The design shall not require payments, a virtual-item store, live multiplayer competition, public chat, or social-network integration. & Must & Explicit scope exclusions.\\ \hline
-\end{longtable}\normalsize
-\subsection{3.5 Software System Attributes}
-\small\begin{longtable}{|p{0.10\textwidth}|p{0.48\textwidth}|p{0.10\textwidth}|p{0.22\textwidth}|}
-\hline
-\textbf{ID / attribute} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Verification criterion}\\ \hline
-\endfirsthead
-\textbf{ID / attribute} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Verification criterion}\\ \hline
-\endhead
-QA-01 Security & The system shall restrict learner, teacher, and administrator functions according to assigned roles; a learner shall not be able to access another learner's private attempt history or teacher reports. & Must & Attempt unauthorized access to learner records and teacher functions using each role; all prohibited requests must be denied.\\ \hline
-QA-02 Privacy & The system shall display only the minimum learner information required for a leaderboard and shall apply the configured visibility/participation policy consistently. & Should & Verify that non-participating learners are omitted or anonymized according to the selected policy and that private account details are never shown.\\ \hline
-QA-03 Reliability & A successfully confirmed activity submission shall not be lost or recorded as multiple independent attempts because of a repeated network submission. & Must & Simulate repeated submission of the same request and verify idempotent handling or a clearly defined duplicate-submission outcome.\\ \hline
-QA-04 Availability & For the assumed student-project demonstration environment, the system should be available for at least 99\% of scheduled demonstration hours, excluding announced maintenance. & Could & Measure available minutes over scheduled demonstration hours; document excluded maintenance.\\ \hline
-QA-05 Usability & A first-time learner who has received a short orientation shall be able to locate the next available activity and submit a supported answer without external assistance. & Should & Usability test with at least five representative novice users; at least four shall complete the task without assistance.\\ \hline
-QA-06 Accessibility & The learner interface shall provide readable text, keyboard-operable controls, visible focus indication, and text alternatives for meaningful non-text content. & Should & Inspect all core learner flows using keyboard-only navigation and verify text alternatives for meaningful images/audio instructions.\\ \hline
-QA-07 Maintainability & A teacher shall be able to add or edit a learning unit, quest, accepted answer, or feedback message without changing unrelated journey or gamification rules. & Should & Demonstrate a content change that does not require modification of unrelated rule definitions.\\ \hline
-QA-08 Scalability & The system design shall separate content, learner progress, evaluation, gamification, and reporting responsibilities so that each can be changed without requiring changes to all other responsibilities. & Should & Review the architecture and identify explicit interfaces and limited dependencies between these responsibilities.\\ \hline
-QA-09 Compatibility & The core learner and teacher workflows shall operate in the latest two stable versions of at least one major desktop browser selected by the team. & Should & Execute the same core workflow test suite in the selected browser versions.\\ \hline
-QA-10 Data integrity & Every attempt shall reference an existing learner, activity, and content version; every reward transaction shall reference a valid reward rule and eligible event. & Must & Inspect representative records and verify referential and business-rule consistency.\\ \hline
-QA-11 Explainability of evaluation & For every automatically evaluated activity, the system shall be able to show the learner a reason or feedback message associated with the outcome. & Must & Test correct and incorrect answers for each activity type and verify that relevant feedback is presented.\\ \hline
-\end{longtable}\normalsize
-Quality targets are proposed project acceptance criteria. The team should confirm the assumptions and testing method before treating them as final.
+Institution-specific settings, such as the organization name and user
+management policies, may be considered during later design stages.
 
+\subsection{Product Functions}
 
-\subsubsection{3.5.1 Security and Access Control Requirements}
-The following requirements make the security expectations explicit and independently verifiable. They are proposed requirements for the German-learning adaptation, not verbatim requirements from the course brief. The role model is learner, teacher/content author, and system administrator.
+The major functions of the system are described below.
 
-\small\begin{longtable}{|p{0.09\textwidth}|p{0.37\textwidth}|p{0.08\textwidth}|p{0.17\textwidth}|p{0.22\textwidth}|}
-\hline
-\textbf{ID} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Source / rationale} & \textbf{Verification criterion}\\ \hline
-\endfirsthead
-\textbf{ID} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Source / rationale} & \textbf{Verification criterion}\\ \hline
-\endhead
-SEC-01 & The system shall require authentication before a user can access learner-specific records, teacher functions, or administrative functions. & Must & Protected access; proposed baseline. & Attempt protected actions without signing in; each request must be denied.\\ \hline
-SEC-02 & The system shall enforce role-based authorization for learner, teacher/content author, and system administrator functions. & Must & Role definitions in the SRS. & Test each role against an access-control matrix; unauthorized actions must be denied.\\ \hline
-SEC-03 & A learner shall be able to access only their own private profile, attempts, progress records, and reports. & Must & Privacy and learner-record protection. & Using one learner account, attempt to retrieve another learner's private records; access must be denied.\\ \hline
-SEC-04 & The system shall not store user passwords in plaintext; credentials shall be stored using an appropriately salted password-hashing mechanism. & Must & Proposed security baseline. & Inspect stored credential records and verify that plaintext passwords are not recoverable.\\ \hline
-SEC-05 & The system shall protect authenticated sessions against unauthorized reuse and shall provide a sign-out function that invalidates the active session. & Must & Session protection. & Verify session invalidation after sign-out and test configured session-expiration behavior.\\ \hline
-SEC-06 & The system shall restrict account creation, deactivation, role assignment, and global configuration changes to authorized administrators. & Must & Administrator responsibilities. & Attempt each administrative action using learner and teacher accounts; all must be denied.\\ \hline
-SEC-07 & The system shall not expose passwords, authentication secrets, private learner records, or unnecessary personal information in public pages, leaderboard entries, or ordinary application messages. & Must & Privacy and data minimization. & Inspect public views and application messages for prohibited sensitive fields.\\ \hline
-SEC-08 & The system shall record security-relevant administrative actions, including role changes, account deactivation, and changes to published learning content. & Should & Accountability and content traceability. & Perform representative administrative actions and verify that actor, action, target, and timestamp are recorded.\\ \hline
-SEC-09 & The system shall validate user-supplied data on the server side and reject malformed or out-of-range values before they affect stored records or application behavior. & Must & Input validation. & Submit malformed and out-of-range values through relevant forms and requests; invalid data must be rejected.\\ \hline
-SEC-10 & A learner shall not be able to directly modify their XP balance, badges, streak, challenge result, learning progress, or another learner's gamification records. & Must & Reward and progress integrity. & Attempt unauthorized direct changes through learner-facing requests; records must remain unchanged.\\ \hline
-\end{longtable}\normalsize
+\subsubsection{User and Role Management}
 
-\noindent\textit{Security scope note:} SEC-01 to SEC-10 are proposed requirements added to make the security and integrity expectations testable. The supplied course documents define role-based access and protection of learning records at a high level, but do not prescribe password hashing, session controls, or a specific audit mechanism. Those details are team-level requirements and must not be presented as direct quotations from the assignment.
+The system manages user accounts and assigns authorized roles.
 
-\subsection{3.6 Other Requirements}
-\small\begin{longtable}{|p{0.10\textwidth}|p{0.48\textwidth}|p{0.10\textwidth}|p{0.22\textwidth}|}
-\hline
-\textbf{ID} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Rationale}\\ \hline
-\endfirsthead
-\textbf{ID} & \textbf{Requirement statement} & \textbf{Priority} & \textbf{Rationale}\\ \hline
-\endhead
-OR-01 & The system shall use a consistent and documented time zone when calculating daily streaks, weekly challenges, and monthly leaderboard periods. & Must & Calendar rules.\\ \hline
-OR-02 & The system shall define a stable learner identifier and shall not use a learner's email address as a public leaderboard display name by default. & Should & Privacy and record linkage.\\ \hline
-OR-03 & The system shall retain historical attempt and reward records for the duration defined by the project data-retention policy; the policy must be documented before implementation. & Should & Retention policy is an open decision.\\ \hline
-OR-04 & The system shall provide a way to distinguish draft, published, and retired learning content. & Must & Content lifecycle.\\ \hline
-OR-05 & The system shall support German characters and common diacritics (including ä, ö, ü, and ß) in displayed content and accepted answers. & Must & Language-specific content requirement.\\ \hline
-\end{longtable}\normalsize
-\subsection{Appendix A. Sample Quests}
-\subsubsection{A.1 Quest: Greetings and Introductions}
-Learning objective: The learner recognizes and uses basic German greetings and introductions at beginner level. Learning unit: short explanation of Hallo, Guten Morgen, Guten Tag, Guten Abend, Tschüss, and the question Wie heißt du? Activities: (1) choose the appropriate greeting for a stated time/context; (2) match a German phrase with its meaning; (3) select the appropriate response to Wie heißt du? Success criterion: meet the configured threshold across the required activities. Feedback: explain why the selected phrase fits the context. Remedial mapping: repeated confusion between greeting expressions recommends a short matching activity on greetings.
+The main roles are:
 
-\subsubsection{A.2 Quest: Ordering at a Café}
-Learning objective: The learner recognizes common café vocabulary and selects a polite basic order. Scenario: The learner is shown a simple café menu and a short dialogue. Activities: select the correct meaning of Kaffee, Wasser, Tee, and bezahlen; order dialogue lines into a valid sequence; choose a suitable phrase such as Ich möchte einen Kaffee, bitte. Success criterion: correctly complete the required vocabulary and dialogue activities. Feedback: explain vocabulary or word-order errors. Remedial mapping: repeated vocabulary errors recommend a targeted vocabulary set; repeated dialogue-order errors recommend a sequence exercise.
-
-\subsubsection{A.3 Quest: Numbers, Prices, and Shopping}
-Learning objective: The learner recognizes numbers and simple prices and understands a basic purchase exchange. Scenario: The learner reads a short shop interaction and selects the price or response that matches it. Activities: match written numbers to numeric values; select the correct price from options; choose an appropriate response to Was kostet das? Success criterion: satisfy the configured activity threshold. Feedback: show the correct number or phrase and a brief explanation. Remedial mapping: repeated number-recognition errors recommend a number matching activity.
-
-\subsection{Appendix B. Proposed Gamification Rules (Initial Assumptions)}
-\small\begin{longtable}{|p{0.24\textwidth}|p{0.68\textwidth}|}
-\hline
-\textbf{Mechanic} & \textbf{Proposed rule}\\ \hline
-\endfirsthead
-\textbf{Mechanic} & \textbf{Proposed rule}\\ \hline
-\endhead
-XP & Award XP for eligible first-time completion and/or successful mastery according to a teacher-configured rule. A retry may earn reduced or zero XP; the exact policy must be selected by the team.\\ \hline
-Levels & Learner game level increases when accumulated XP reaches a configured threshold. Game level does not replace CEFR level or unlock a learning stage by itself.\\ \hline
-Badges & Badges are awarded for explicit achievements, such as completing a topic, finishing a weekly challenge, or maintaining a defined streak.\\ \hline
-Streak & A streak increases when the learner completes the defined minimum daily learning activity within the configured time zone. The minimum activity must be defined.\\ \hline
-Learning journey & Stages unlock through educational prerequisites, not through XP alone.\\ \hline
-Weekly challenge & A challenge has a start date, end date, measurable goal, eligibility rule, and reward. Progress is updated from eligible activity records.\\ \hline
-Monthly challenge & A monthly challenge follows the same structure as a weekly challenge but uses a calendar-month period.\\ \hline
-Leaderboard & Weekly and monthly leaderboards use a published scoring rule and a defined period. Participation and display-name policy must protect learner privacy. Live ranking is not required.\\ \hline
-Hints & Hints may help learners continue, but their effect on educational success and XP must be stated separately in the activity's rules.\\ \hline
-\end{longtable}\normalsize
-\subsection{Appendix C. Requirement Extraction and Review Method}
-This draft was prepared by examining the supplied project definition and Phase 1 guide, then adapting their SRS organization and analysis expectations to the proposed German-learning concept. The original project definition was used for transferable system patterns such as short learning units, scenario-based missions, prerequisites, attempts, feedback, rule-based remedial practice, progress tracking, reward traceability, teacher oversight, and role-based access. German-learning topics, CEFR-oriented beginner content, vocabulary/grammar/listening activities, streaks, challenges, and leaderboards are proposed adaptations rather than requirements found in the original digital-literacy brief.
-
-Before submission, the two team members should review every requirement for necessity, clarity, consistency, feasibility, testability, and traceability. The team should record accepted, modified, or rejected AI suggestions in the required LLM-use appendix, including actual prompts, relevant responses, decisions, and evidence of review. This generated draft is not evidence that a real interview, stakeholder consultation, or usability study has been conducted.
-
-\subsection{Appendix D. Open Decisions and Clarification Questions}
 \begin{itemize}
-\item Has the instructor approved replacing the assigned digital-literacy domain with German language learning?
-\item Will the initial learning path cover A1 only, or both A1 and A2?
-\item Which language skills are included in the first version: vocabulary, grammar, reading, listening, writing, or speaking? Which have deterministic evaluation rules?
-\item Will the interface language be Persian, English, German, or configurable?
-\item Will leaderboard participation be opt-in, cohort-only, or anonymized by default?
-\item What are the exact XP rules for first attempts, retries, hints, daily activity, challenges, and badges?
-\item What minimum activity qualifies for maintaining a daily streak?
-\item What time zone defines a day, week, and month?
-\item Will teachers author all content, or will an administrator also be permitted to publish it?
-\item What learner-data retention and account-deletion policy is expected?
+    \item \textbf{Learner:} Studies learning materials, completes missions,
+    requests hints, receives feedback, performs remedial activities, and
+    reviews progress.
+
+    \item \textbf{Teacher:} Creates and manages learning materials and
+    missions, defines evaluation criteria, configures remedial rules, and
+    monitors educational reports.
+
+    \item \textbf{System Administrator:} Manages users, roles, and general
+    system settings.
 \end{itemize}
+
+A person may hold more than one authorized role.
+
+\subsubsection{Learning Content Management}
+
+The system allows teachers to create and manage short learning units.
+
+Each learning unit contains:
+
+\begin{itemize}
+    \item A clear learning objective.
+    \item A short explanation of the topic.
+    \item At least one relevant example.
+    \item A set of key points.
+    \item A link to one or more related missions.
+\end{itemize}
+
+Learning content may consist of text and images. Video content and a complete
+course are not required.
+
+Viewing a learning unit records its study status but does not, by itself,
+prove that the learner has achieved the associated skill.
+
+\subsubsection{Mission Management}
+
+The system allows teachers to create missions containing hypothetical
+situations and one or more related activities.
+
+A mission may use:
+
+\begin{itemize}
+    \item Multiple-choice questions.
+    \item Selection of appropriate actions.
+    \item Identification of suspicious signs from predefined options.
+    \item Configuration of options in a simulated environment.
+\end{itemize}
+
+Each activity must have an acceptable answer or state, a success criterion,
+and appropriate feedback.
+
+Evaluation of unrestricted free-form answers is not required.
+
+\subsubsection{Learning Path Management}
+
+The system organizes learning units and missions into a learning path.
+
+It determines which missions are available based on their prerequisites and
+the learner's recorded history.
+
+The system displays the status of each stage, such as available, in progress,
+completed, or locked.
+
+A stage with a prerequisite can only be unlocked after the required learning
+criterion has been satisfied.
+
+\subsubsection{Mission Evaluation and Feedback}
+
+The system evaluates learner responses using predefined criteria.
+
+After a submission, the system records the result and provides feedback
+explaining the correctness or inadequacy of the selected response.
+
+Feedback may be specific to the selected answer or configured state.
+
+The system records the number of attempts and hints used.
+
+\subsubsection{Remedial Activity Management}
+
+The system recommends additional activities when predefined conditions
+indicate that a learner may need further practice.
+
+Each remedial activity is associated with a specific skill or error category.
+
+The recommendation rules define:
+
+\begin{itemize}
+    \item The condition that triggers the recommendation.
+    \item The remedial activity to be presented.
+    \item The method for returning to the main learning path.
+    \item The criterion used to evaluate the learner again.
+\end{itemize}
+
+A single incorrect answer is not necessarily sufficient to establish a
+learning difficulty. Repeated errors may be used as a recommendation
+condition.
+
+\subsubsection{Gamification and Rewards}
+
+The system uses educationally relevant game elements, including:
+
+\begin{itemize}
+    \item Points.
+    \item Skill badges.
+    \item Learning stage progression.
+\end{itemize}
+
+The rules for awarding points and badges must be explicitly defined.
+
+Educational success and game score must remain distinguishable.
+
+Repeating a mission for learning purposes is allowed, but repeated attempts
+must not generate unlimited points or duplicate badges.
+
+\subsubsection{Progress Tracking and Reporting}
+
+The system records learner attempts and progress.
+
+Teachers can review educational reports to identify:
+
+\begin{itemize}
+    \item Individual learner progress.
+    \item Mission completion and success rates.
+    \item Common errors.
+    \item Missions that appear difficult for learners.
+\end{itemize}
+
+Access to individual learner records and reports is restricted to authorized
+roles.
+
+\subsection{User Characteristics}
+
+\subsubsection{Learners}
+
+Learners are university students who use the system to improve their digital
+literacy skills.
+
+They are expected to have basic familiarity with computers, smartphones,
+and common digital services.
+
+They may have different levels of prior knowledge about account security,
+privacy, and suspicious digital content.
+
+The interface should therefore provide clear explanations and feedback
+without assuming advanced technical knowledge.
+
+\subsubsection{Teachers}
+
+Teachers are responsible for the educational content and evaluation rules.
+
+They are expected to understand the learning objectives and the subject
+matter of the missions they create.
+
+They should be able to define acceptable answers, success criteria, feedback,
+prerequisites, and remedial activity rules.
+
+The system is responsible for applying the configured evaluation and
+recommendation rules.
+
+\subsubsection{System Administrators}
+
+System administrators are responsible for general system administration.
+
+They should understand user and role management and the configuration
+options available to them.
+
+\subsection{Constraints}
+
+The following constraints apply to the proposed system:
+
+\begin{enumerate}
+    \item The educational domain must remain restricted to account protection,
+    privacy, and suspicious messages and information.
+
+    \item At least one sample mission must be defined for each of the three
+    educational topics.
+
+    \item All mission scenarios and environments must be hypothetical and
+    simulated.
+
+    \item The system must not modify real accounts, social media settings,
+    or device settings.
+
+    \item Automated evaluation is limited to questions with predefined
+    answers and scenario-based decisions.
+
+    \item Evaluation of unrestricted free-form answers using artificial
+    intelligence is outside the required system scope.
+
+    \item The system must distinguish educational achievement from game
+    points.
+
+    \item Repeated mission attempts must not produce unlimited or duplicate
+    rewards.
+
+    \item A stage prerequisite cannot be replaced by points earned elsewhere.
+
+    \item Published mission versions must remain identifiable in historical
+    attempt records.
+
+    \item Access to learner records and reports must be restricted to
+    authorized roles.
+
+    \item Payment, reward marketplaces, online chat, live competition,
+    social network integration, and analysis of real user accounts are
+    outside the required scope.
+\end{enumerate}
+
+\subsection{Assumptions and Dependencies}
+
+The following assumptions are used in this SRS:
+
+\begin{enumerate}
+    \item Users have access to a device and a modern web browser.
+
+    \item Learners have basic digital skills sufficient to navigate a web
+    application.
+
+    \item Teachers are responsible for the correctness and educational
+    relevance of the learning content and mission definitions.
+
+    \item The system evaluates missions according to rules configured by
+    teachers.
+
+    \item Mission scenarios use fictional accounts, messages, links, and
+    application settings.
+
+    \item The system has access to a data storage mechanism for maintaining
+    user, content, attempt, progress, and reward information.
+
+    \item The institution or system administrator is responsible for
+    providing valid user accounts and assigning appropriate roles.
+
+    \item The exact deployment environment and technology stack have not
+    yet been selected.
+\end{enumerate}
+
+These assumptions may be refined during later analysis and design activities.
+They do not represent technology decisions mandated by the original project
+specification.
+
+% ==================================================
+% 3. SPECIFIC REQUIREMENTS
+% ==================================================
+
+\section{Specific Requirements}
+
+This section defines the functional and non-functional requirements of the
+system.
+
+Each requirement has a unique identifier and a priority.
+
+The following priority levels are used:
+
+\begin{itemize}
+    \item \textbf{High:} Essential for satisfying the main project objectives.
+    \item \textbf{Medium:} Important for a complete and usable system, but
+    not the central learning capability.
+    \item \textbf{Low:} Desirable improvement that may be considered in a
+    later version.
+\end{itemize}
+
+The priorities are the project team's estimates and are not stakeholder-
+assigned priorities.
+
+\subsection{External Interface Requirements}
+
+\subsubsection{User Interfaces}
+
+\begin{itemize}
+    \item \textbf{UI-01:} The system shall provide a learner dashboard
+    displaying the learner's learning path and current progress.
+
+    \item \textbf{UI-02:} The system shall display learning units with their
+    learning objectives, explanations, examples, and key points.
+
+    \item \textbf{UI-03:} The system shall provide an interface for completing
+    mission questions and selecting predefined actions.
+
+    \item \textbf{UI-04:} The system shall provide simulated configuration
+    interfaces when a mission requires the learner to configure hypothetical
+    settings.
+
+    \item \textbf{UI-05:} The system shall display feedback after mission
+    submissions according to the configured feedback rules.
+
+    \item \textbf{UI-06:} The system shall provide a teacher interface for
+    managing learning units and missions.
+
+    \item \textbf{UI-07:} The system shall provide a teacher interface for
+    viewing learner progress and educational reports.
+
+    \item \textbf{UI-08:} The system shall provide an administrative interface
+    for managing users, roles, and general settings.
+\end{itemize}
+
+\subsubsection{Hardware Interfaces}
+
+\begin{itemize}
+    \item \textbf{HW-01:} The system shall not require specialized hardware
+    devices to provide its core educational functionality.
+
+    \item \textbf{HW-02:} The system shall be usable on common computing
+    devices capable of running a supported web browser.
+\end{itemize}
+
+\subsubsection{Software Interfaces}
+
+\begin{itemize}
+    \item \textbf{SW-01:} The system shall provide its user-facing
+    functionality through a web browser.
+
+    \item \textbf{SW-02:} The system shall maintain persistent records of
+    users, roles, learning content, missions, attempts, progress, and rewards.
+
+    \item \textbf{SW-03:} The system shall not require integration with
+    external social media platforms or real user accounts.
+\end{itemize}
+
+\subsubsection{Communications Interfaces}
+
+\begin{itemize}
+    \item \textbf{COM-01:} The system shall support communication between
+    its user interface and application services.
+
+    \item \textbf{COM-02:} If deployed over a network, communication
+    containing authentication credentials or private learner information
+    shall be protected using an appropriate secure communication mechanism.
+\end{itemize}
+
+\subsection{Functional Requirements}
+
+\subsubsection{User and Role Management}
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+FR-01 & The system shall allow authorized users to access the platform
+through an authentication process. & High \\
+
+FR-02 & The system shall support the learner, teacher, and system
+administrator roles. & High \\
+
+FR-03 & The system shall restrict functions according to the user's
+authorized roles. & High \\
+
+FR-04 & The system shall allow an authorized administrator to create,
+update, deactivate, and manage user accounts. & Medium \\
+
+FR-05 & The system shall allow an authorized administrator to assign and
+manage user roles. & Medium \\
+
+FR-06 & The system shall allow one user to hold more than one authorized
+role. & Medium \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Learning Content Management}
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+FR-07 & The system shall allow teachers to create learning units. & High \\
+
+FR-08 & Each learning unit shall contain a learning objective, a short
+explanation, an example, and key points. & High \\
+
+FR-09 & The system shall allow teachers to associate learning units with
+related missions. & High \\
+
+FR-10 & The system shall allow teachers to edit learning units that have
+not yet been published. & High \\
+
+FR-11 & The system shall record whether a learner has viewed a learning
+unit. & Medium \\
+
+FR-12 & Viewing a learning unit shall not, by itself, mark the associated
+skill as achieved. & High \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Mission Management}
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+FR-13 & The system shall allow teachers to create missions containing
+hypothetical scenarios. & High \\
+
+FR-14 & Each mission shall be associated with at least one learning
+objective or skill. & High \\
+
+FR-15 & The system shall allow a mission to contain one or more questions
+or activities. & High \\
+
+FR-16 & The system shall support predefined answer options and
+scenario-based action selection. & High \\
+
+FR-17 & The system shall support identification of relevant signs from a
+predefined set of options. & Medium \\
+
+FR-18 & The system shall support configuration of options in a simulated
+environment. & Medium \\
+
+FR-19 & Each mission activity shall define an acceptable answer or
+acceptable state. & High \\
+
+FR-20 & Each mission activity shall define a success criterion. & High \\
+
+FR-21 & Each mission activity shall define feedback for relevant answer
+outcomes. & High \\
+
+FR-22 & Before publishing a mission, the system shall check whether its
+required information, including its scenario, activities, acceptable
+answers, success criteria, and feedback, has been provided. & High \\
+
+FR-23 & The system shall allow teachers to define prerequisites for
+missions or learning stages. & High \\
+
+FR-24 & The system shall preserve the version of a published mission
+associated with each recorded attempt. & High \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Learning Path Management}
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+FR-25 & The system shall provide each learner with an organized learning
+path. & High \\
+
+FR-26 & The system shall determine mission availability based on defined
+prerequisites and learner history. & High \\
+
+FR-27 & The system shall display the status of learning stages, including
+available, in progress, completed, and locked stages. & High \\
+
+FR-28 & The system shall unlock a stage only after its required learning
+criterion has been satisfied. & High \\
+
+FR-29 & The system shall not allow points earned in unrelated activities
+to replace a required prerequisite. & High \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Mission Evaluation and Feedback}
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+FR-30 & The system shall evaluate submitted mission answers using the
+predefined acceptable answers and success criteria. & High \\
+
+FR-31 & The system shall compare submitted simulated settings with the
+acceptable configuration defined for the mission. & Medium \\
+
+FR-32 & The system shall provide feedback according to the learner's
+selected answer or submitted configuration. & High \\
+
+FR-33 & The system shall allow learners to request hints during a mission
+when hints are available. & Medium \\
+
+FR-34 & The system shall record the number of hints used during each
+mission attempt. & Medium \\
+
+FR-35 & The system shall allow learners to retry missions according to
+the configured retry rules. & High \\
+
+FR-36 & The system shall record the result, submission time, attempt
+number, and submitted answer for each mission attempt. & High \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Remedial Activity Management}
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+FR-37 & The system shall allow teachers to associate remedial activities
+with specific skills or error categories. & High \\
+
+FR-38 & The system shall allow teachers to define rules that trigger
+remedial activity recommendations. & High \\
+
+FR-39 & The system shall recommend remedial activities automatically
+when their configured trigger conditions are satisfied. & High \\
+
+FR-40 & The system shall provide a defined return path from remedial
+activities to the main learning path. & High \\
+
+FR-41 & The system shall evaluate the learner again after completion of
+a remedial activity according to a predefined criterion. & High \\
+
+FR-42 & The system shall support recommendations based on repeated
+errors rather than treating every single incorrect answer as proof of
+a learning difficulty. & Medium \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Gamification and Rewards}
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+FR-43 & The system shall award points according to predefined mission
+and attempt rules. & High \\
+
+FR-44 & The system shall award skill badges when their defined
+achievement conditions are satisfied. & Medium \\
+
+FR-45 & The system shall update learner progress after evaluated mission
+attempts. & High \\
+
+FR-46 & The system shall distinguish educational success from the
+learner's accumulated game score. & High \\
+
+FR-47 & The system shall apply defined limits to rewards obtained through
+repeated attempts. & High \\
+
+FR-48 & The system shall prevent duplicate reward allocation for the same
+reward event. & High \\
+
+FR-49 & The system shall record reward allocation events. & High \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Progress Tracking and Reporting}
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+FR-50 & The system shall maintain each learner's learning progress. & High \\
+
+FR-51 & The system shall maintain a history of mission attempts. & High \\
+
+FR-52 & The system shall allow learners to review their own progress and
+earned rewards. & Medium \\
+
+FR-53 & The system shall provide teachers with reports about learner
+progress and mission performance. & High \\
+
+FR-54 & The system shall provide information that helps teachers identify
+common errors and difficult missions. & High \\
+
+FR-55 & The system shall restrict access to learner reports according
+to authorized roles. & High \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Educational Domain Coverage}
+
+The system shall provide sample learning content and missions covering
+all three required digital literacy topics.
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+FR-56 & The system shall support learning content and missions related to
+password selection, multi-factor authentication, and responses to signs
+of unauthorized account access. & High \\
+
+FR-57 & The system shall support learning content and missions related to
+personal information sharing, privacy settings, and application
+permissions. & High \\
+
+FR-58 & The system shall support learning content and missions related to
+fraudulent messages, suspicious links, and source credibility before
+resharing information. & High \\
+\bottomrule
+\end{longtable}
+
+\subsection{Performance Requirements}
+
+The following performance requirements are proposed quality targets.
+They should be reviewed and adjusted if the project team later defines a
+specific deployment environment.
+
+\begin{longtable}{L{1.5cm} L{8.8cm} L{2.7cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+PR-01 & Under normal expected usage, 95\% of ordinary page requests should
+complete within 3 seconds. & Medium \\
+
+PR-02 & Under normal expected usage, mission answer evaluation should
+complete within 2 seconds after submission. & High \\
+
+PR-03 & The system should support at least 100 concurrent active learners
+in the initial target environment. & Medium \\
+
+PR-04 & The system should save a mission attempt and its evaluation result
+without requiring the learner to submit the same answer again. & High \\
+
+PR-05 & The system should load a learner's dashboard and learning path
+within 3 seconds under normal expected usage. & Medium \\
+
+PR-06 & The system should provide teacher reports for the initial target
+dataset within 5 seconds under normal expected usage. & Medium \\
+\bottomrule
+\end{longtable}
+
+The performance targets above are proposed measurable goals, not values
+specified by the original project brief. Their verification requires a
+defined test environment and representative data volume.
+
+\subsection{Design Constraints}
+
+\begin{longtable}{L{1.5cm} L{10cm} L{2cm}}
+\toprule
+\textbf{ID} & \textbf{Constraint} & \textbf{Priority} \\
+\midrule
+DC-01 & The educational content shall remain within the three required
+digital literacy topics. & High \\
+
+DC-02 & Mission scenarios shall use hypothetical situations and simulated
+environments. & High \\
+
+DC-03 & Automated mission evaluation shall use predefined answers,
+acceptable states, and explicit success criteria. & High \\
+
+DC-04 & The system shall not require AI-based evaluation of unrestricted
+free-form answers. & High \\
+
+DC-05 & The system shall not require integration with real social media
+accounts or modification of real device settings. & High \\
+
+DC-06 & The system shall preserve the identity of the mission version
+used in each historical attempt. & High \\
+
+DC-07 & The system shall keep educational achievement separate from
+gamification scores. & High \\
+
+DC-08 & The system shall prevent duplicate reward allocation for the
+same reward event. & High \\
+
+DC-09 & The system shall enforce learning prerequisites independently
+of accumulated game points. & High \\
+
+DC-10 & The system design shall not depend on a specific programming
+language, database, or framework unless selected and justified by the
+project team. & Medium \\
+\bottomrule
+\end{longtable}
+
+\subsection{Software System Attributes}
+
+\subsubsection{Security}
+
+\begin{longtable}{L{1.5cm} L{8.8cm} L{2.7cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+SEC-01 & The system shall require authentication before allowing access
+to private learner records or restricted teacher and administrator
+functions. & High \\
+
+SEC-02 & The system shall enforce role-based authorization for learner,
+teacher, and administrator functions. & High \\
+
+SEC-03 & Learners shall only be able to access their own private learning
+records and progress information. & High \\
+
+SEC-04 & Teachers shall only be able to access learner reports that fall
+within their authorized responsibilities. & High \\
+
+SEC-05 & The system shall not store user passwords in plaintext. If
+password-based authentication is selected, passwords shall be stored
+using an appropriate salted password-hashing mechanism. & High \\
+
+SEC-06 & The system shall protect authenticated sessions against
+unauthorized reuse and shall invalidate the active session after
+sign-out. & Medium \\
+
+SEC-07 & The system shall restrict account and role administration
+functions to authorized administrators. & High \\
+
+SEC-08 & The system shall prevent learners from directly modifying
+their points, badges, progress status, or other learners' records. & High \\
+
+SEC-09 & The system shall validate user-submitted data before processing
+or storing it. & High \\
+
+SEC-10 & The system should maintain records of important administrative
+changes, such as role assignments and account status changes. & Medium \\
+\bottomrule
+\end{longtable}
+
+These security requirements are proposed requirements derived from the
+system's need to protect accounts, roles, and private learner records.
+They are not all explicitly prescribed implementation mechanisms in the
+original project specification.
+
+\subsubsection{Reliability}
+
+\begin{longtable}{L{1.5cm} L{8.8cm} L{2.7cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+REL-01 & The system shall preserve a submitted mission attempt and its
+evaluation result once the submission has been successfully recorded. & High \\
+
+REL-02 & The system shall prevent a repeated submission of the same
+reward event from generating duplicate rewards. & High \\
+
+REL-03 & The system shall preserve historical attempt records when
+published mission content is modified. & High \\
+
+REL-04 & The system shall maintain consistent progress and reward
+records after an evaluated mission attempt. & High \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Usability}
+
+\begin{longtable}{L{1.5cm} L{8.8cm} L{2.7cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+USA-01 & A first-time learner with basic web application experience
+should be able to locate the learning path and start an available
+mission within 2 minutes without external assistance. & Medium \\
+
+USA-02 & Mission instructions and answer options shall use clear language
+appropriate for university students with different levels of digital
+literacy knowledge. & High \\
+
+USA-03 & Feedback shall explain why a selected action is appropriate or
+inappropriate in the context of the mission. & High \\
+
+USA-04 & The interface shall clearly distinguish available, completed,
+and locked learning stages. & Medium \\
+
+USA-05 & The system shall provide a clear indication when a mission
+submission has been recorded. & High \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Maintainability}
+
+\begin{longtable}{L{1.5cm} L{8.8cm} L{2.7cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+MAI-01 & Teachers shall be able to update learning content and mission
+definitions without changing unrelated learning units. & High \\
+
+MAI-02 & The system shall preserve historical mission versions so that
+previous attempts remain interpretable after content updates. & High \\
+
+MAI-03 & Mission evaluation criteria and remedial recommendation rules
+shall be configurable independently of the presentation of learning
+content. & Medium \\
+
+MAI-04 & The system's major responsibilities shall be organized so that
+changes to one area have limited impact on unrelated areas. & Medium \\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Availability}
+
+\begin{longtable}{L{1.5cm} L{8.8cm} L{2.7cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Priority} \\
+\midrule
+AVL-01 & The system should be available during the institution's intended
+learning periods, excluding planned maintenance. & Medium \\
+
+AVL-02 & The system should provide a clear message when a requested
+service is temporarily unavailable. & Low \\
+\bottomrule
+\end{longtable}
+
+\subsection{Other Requirements}
+
+\subsubsection{Educational Requirements}
+
+\begin{itemize}
+    \item \textbf{EDU-01:} Each learning unit shall have a clear learning
+    objective.
+
+    \item \textbf{EDU-02:} Each learning unit shall include a short
+    explanation, an example, and key points.
+
+    \item \textbf{EDU-03:} Learning units shall be connected to related
+    missions.
+
+    \item \textbf{EDU-04:} The system shall use mission success criteria
+    to determine whether the required skill has been demonstrated.
+
+    \item \textbf{EDU-05:} The system shall provide feedback that helps
+    learners understand the consequences of their decisions.
+
+    \item \textbf{EDU-06:} Remedial activities shall be associated with
+    specific skills or error categories.
+
+    \item \textbf{EDU-07:} The system shall define how hints and repeated
+    attempts affect rewards.
+
+    \item \textbf{EDU-08:} The system shall provide a way to re-evaluate
+    the learner after remedial practice.
+\end{itemize}
+
+\subsubsection{Data Requirements}
+
+The system is expected to maintain the following categories of data:
+
+\begin{itemize}
+    \item User account and role information.
+    \item Learning unit information and content.
+    \item Mission definitions and mission versions.
+    \item Mission questions, activities, and predefined answers.
+    \item Success criteria and feedback definitions.
+    \item Learning path stages and prerequisite relationships.
+    \item Learner mission attempts and submitted answers.
+    \item Attempt timestamps, attempt numbers, and hints used.
+    \item Learner progress and skill achievement records.
+    \item Points, badges, and reward allocation records.
+    \item Remedial activity definitions and recommendation rules.
+\end{itemize}
+
+The system shall associate each mission attempt with the relevant mission
+version and evaluation criteria.
+
+\subsubsection{Business Rules}
+
+\begin{enumerate}
+    \item A learner may repeat a mission for learning purposes.
+
+    \item Repeated attempts shall not generate unlimited points or duplicate
+    badges.
+
+    \item The same reward event shall not be processed more than once.
+
+    \item Educational success shall be recorded separately from game score.
+
+    \item A learning stage with a prerequisite shall remain locked until
+    the required criterion is satisfied.
+
+    \item Points earned in other activities shall not replace a required
+    learning prerequisite.
+
+    \item Viewing educational content shall record study status but shall
+    not automatically establish skill achievement.
+
+    \item Each remedial activity shall be connected to a specific skill
+    or error category.
+
+    \item The system shall use predefined rules to recommend remedial
+    activities.
+
+    \item A single incorrect answer shall not automatically be treated
+    as conclusive evidence of a learning difficulty.
+
+    \item Historical attempts shall remain associated with the mission
+    version and evaluation criteria used at the time of submission.
+
+    \item Access to private learner records and reports shall be limited
+    to authorized roles.
+\end{enumerate}
+
+\subsubsection{Out-of-Scope Requirements}
+
+The following capabilities are explicitly outside the required scope of
+the proposed system:
+
+\begin{itemize}
+    \item Payment processing.
+    \item A reward store or marketplace.
+    \item Online chat or messaging between users.
+    \item Live competitions or real-time leaderboards.
+    \item Social network integration.
+    \item Analysis or modification of real user accounts.
+    \item Modification of real device or application settings.
+    \item Submission of real-world evidence or screenshots as a mission
+    requirement.
+    \item AI-based evaluation of unrestricted free-form answers.
+    \item A complete multi-course educational platform beyond the three
+    required digital literacy topics.
+\end{itemize}
+
+The use of AI tools by the project team during analysis and design is
+separate from the capabilities of the proposed system.
+
+% ==================================================
+% APPENDIX A
+% ==================================================
+
+\newpage
+\section*{Appendix A: Sample Mission Coverage}
+\addcontentsline{toc}{section}{Appendix A: Sample Mission Coverage}
+
+The following examples illustrate how the three required educational
+topics may be represented as missions.
+
+These examples are initial requirements-analysis examples. They do not
+represent a complete course.
+
+\subsection*{A.1 Account Protection Mission}
+
+\textbf{Mission Title:} Protect Your Account
+
+\textbf{Learning Objective:} The learner should be able to recognize
+appropriate account protection practices and respond to signs of
+unauthorized access.
+
+\textbf{Scenario:}
+
+A learner receives a notification indicating that an unfamiliar device
+may have accessed their account.
+
+\textbf{Possible Actions:}
+
+\begin{enumerate}
+    \item Ignore the notification.
+    \item Share the account password with a friend.
+    \item Review account activity through the official service and take
+    appropriate protective actions.
+    \item Follow an unknown link included in an unrelated message.
+\end{enumerate}
+
+\textbf{Expected Learning Outcome:}
+
+The learner selects an appropriate protective response and understands
+the importance of strong passwords and multi-factor authentication.
+
+\subsection*{A.2 Privacy Mission}
+
+\textbf{Mission Title:} Configure Your Privacy Settings
+
+\textbf{Learning Objective:} The learner should be able to select
+appropriate privacy settings and limit unnecessary exposure of personal
+information.
+
+\textbf{Scenario:}
+
+A hypothetical social application provides two settings:
+
+\begin{itemize}
+    \item Photo audience: Everyone or Friends Only.
+    \item Location visibility: On or Off.
+\end{itemize}
+
+\textbf{Expected Configuration:}
+
+\begin{itemize}
+    \item Photo audience: Friends Only.
+    \item Location visibility: Off.
+\end{itemize}
+
+The system compares the learner's submitted configuration with the
+acceptable state and provides feedback for any incorrect selection.
+
+No real social media account or device setting is changed.
+
+\subsection*{A.3 Suspicious Messages and Information Mission}
+
+\textbf{Mission Title:} Identify a Suspicious Message
+
+\textbf{Learning Objective:} The learner should be able to recognize
+warning signs in suspicious messages and select an appropriate response.
+
+\textbf{Scenario:}
+
+A learner receives a hypothetical message that appears to be an official
+university notification. The message claims that the learner's account
+will be blocked unless they follow an included link.
+
+\textbf{Possible Actions:}
+
+\begin{enumerate}
+    \item Open the link and enter account credentials.
+    \item Check the sender and link, and access the university service
+    through its official address.
+    \item Forward the message to other students without checking it.
+    \item Provide personal information in response to the message.
+\end{enumerate}
+
+\textbf{Expected Learning Outcome:}
+
+The learner avoids interacting with the suspicious link, checks the
+source through an independent official channel, and understands why
+the message may be fraudulent.
+
+% ==================================================
+% APPENDIX B
+% ==================================================
+
+\newpage
+\section*{Appendix B: Requirement Traceability Overview}
+\addcontentsline{toc}{section}{Appendix B: Requirement Traceability Overview}
+
+The following table summarizes the relationship between the system's
+major capabilities and the requirement groups defined in this document.
+
+\begin{longtable}{L{4cm} L{5cm} L{5cm}}
+\toprule
+\textbf{System Capability} & \textbf{Requirement Group} &
+\textbf{Related Requirements} \\
+\midrule
+User and role management & Functional Requirements &
+FR-01 to FR-06 \\
+
+Learning content management & Functional Requirements &
+FR-07 to FR-12 \\
+
+Mission management & Functional Requirements &
+FR-13 to FR-24 \\
+
+Learning path management & Functional Requirements &
+FR-25 to FR-29 \\
+
+Mission evaluation and feedback & Functional Requirements &
+FR-30 to FR-36 \\
+
+Remedial activity management & Functional Requirements &
+FR-37 to FR-42 \\
+
+Gamification and rewards & Functional Requirements &
+FR-43 to FR-49 \\
+
+Progress tracking and reporting & Functional Requirements &
+FR-50 to FR-55 \\
+
+Educational topic coverage & Functional Requirements &
+FR-56 to FR-58 \\
+
+User interface & External Interface Requirements &
+UI-01 to UI-08 \\
+
+Security and access control & Software System Attributes &
+SEC-01 to SEC-10 \\
+
+Reliability and consistency & Software System Attributes &
+REL-01 to REL-04 \\
+
+Usability & Software System Attributes &
+USA-01 to USA-05 \\
+
+Maintainability & Software System Attributes &
+MAI-01 to MAI-04 \\
+\bottomrule
+\end{longtable}
+
+% --------------------------------------------------
+% End of Document
+% --------------------------------------------------
+
 \end{document}

@@ -1,0 +1,62 @@
+\contentsline {section}{\numberline {1}Introduction}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Purpose}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Scope}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Definitions, Acronyms, and Abbreviations}{5}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}References}{6}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Overview}{6}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Overall Description}{7}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Product Perspective}{7}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}System Interfaces}{7}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}User Interfaces}{8}{subsubsection.2.1.2}%
+\contentsline {subsubsection}{\numberline {2.1.3}Hardware Interfaces}{8}{subsubsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {2.1.4}Software Interfaces}{9}{subsubsection.2.1.4}%
+\contentsline {subsubsection}{\numberline {2.1.5}Communications Interfaces}{9}{subsubsection.2.1.5}%
+\contentsline {subsubsection}{\numberline {2.1.6}Memory Constraints}{9}{subsubsection.2.1.6}%
+\contentsline {subsubsection}{\numberline {2.1.7}Operations}{9}{subsubsection.2.1.7}%
+\contentsline {subsubsection}{\numberline {2.1.8}Site Adaptation Requirements}{10}{subsubsection.2.1.8}%
+\contentsline {subsection}{\numberline {2.2}Product Functions}{10}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}User and Role Management}{10}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Learning Content Management}{10}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Mission Management}{11}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}Learning Path Management}{11}{subsubsection.2.2.4}%
+\contentsline {subsubsection}{\numberline {2.2.5}Mission Evaluation and Feedback}{12}{subsubsection.2.2.5}%
+\contentsline {subsubsection}{\numberline {2.2.6}Remedial Activity Management}{12}{subsubsection.2.2.6}%
+\contentsline {subsubsection}{\numberline {2.2.7}Gamification and Rewards}{12}{subsubsection.2.2.7}%
+\contentsline {subsubsection}{\numberline {2.2.8}Progress Tracking and Reporting}{13}{subsubsection.2.2.8}%
+\contentsline {subsection}{\numberline {2.3}User Characteristics}{13}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Learners}{13}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Teachers}{13}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}System Administrators}{14}{subsubsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.4}Constraints}{14}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Assumptions and Dependencies}{14}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Specific Requirements}{15}{section.3}%
+\contentsline {subsection}{\numberline {3.1}External Interface Requirements}{15}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}User Interfaces}{15}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Hardware Interfaces}{16}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}Software Interfaces}{16}{subsubsection.3.1.3}%
+\contentsline {subsubsection}{\numberline {3.1.4}Communications Interfaces}{16}{subsubsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.2}Functional Requirements}{17}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}User and Role Management}{17}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Learning Content Management}{17}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Mission Management}{18}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Learning Path Management}{18}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Mission Evaluation and Feedback}{19}{subsubsection.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.2.6}Remedial Activity Management}{19}{subsubsection.3.2.6}%
+\contentsline {subsubsection}{\numberline {3.2.7}Gamification and Rewards}{20}{subsubsection.3.2.7}%
+\contentsline {subsubsection}{\numberline {3.2.8}Progress Tracking and Reporting}{20}{subsubsection.3.2.8}%
+\contentsline {subsubsection}{\numberline {3.2.9}Educational Domain Coverage}{21}{subsubsection.3.2.9}%
+\contentsline {subsection}{\numberline {3.3}Performance Requirements}{21}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Design Constraints}{22}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Software System Attributes}{23}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}Security}{23}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {3.5.2}Reliability}{24}{subsubsection.3.5.2}%
+\contentsline {subsubsection}{\numberline {3.5.3}Usability}{24}{subsubsection.3.5.3}%
+\contentsline {subsubsection}{\numberline {3.5.4}Maintainability}{25}{subsubsection.3.5.4}%
+\contentsline {subsubsection}{\numberline {3.5.5}Availability}{25}{subsubsection.3.5.5}%
+\contentsline {subsection}{\numberline {3.6}Other Requirements}{26}{subsection.3.6}%
+\contentsline {subsubsection}{\numberline {3.6.1}Educational Requirements}{26}{subsubsection.3.6.1}%
+\contentsline {subsubsection}{\numberline {3.6.2}Data Requirements}{26}{subsubsection.3.6.2}%
+\contentsline {subsubsection}{\numberline {3.6.3}Business Rules}{27}{subsubsection.3.6.3}%
+\contentsline {subsubsection}{\numberline {3.6.4}Out-of-Scope Requirements}{28}{subsubsection.3.6.4}%
+\contentsline {section}{Appendix A: Sample Mission Coverage}{29}{subsubsection.3.6.4}%
+\contentsline {section}{Appendix B: Requirement Traceability Overview}{31}{Item.46}%
