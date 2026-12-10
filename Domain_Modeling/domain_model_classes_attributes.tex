@@ -513,7 +513,7 @@ triggerCondition & Explicit &
 Condition that triggers a recommendation. \\
 returnPath & Explicit concept &
 Method of returning to the main learning path. \\
-reevaluationCriterion & Explicit concept &
+\makecell[1]{reevaluation}\\{Criterion} & Explicit concept &
 Condition for evaluating the learner again. \\
 \bottomrule
 \end{tabularx}
@@ -541,7 +541,7 @@ Attribute & Status & Explanation \\
 badgeId & Inferred & Identifier for a badge. \\
 badgeName & Inferred & Display name of the badge. \\
 description & Inferred & Optional badge description. \\
-achievementCondition & Explicit concept &
+\makecell[1]{achievement}\\{Condition} & Explicit concept &
 Condition required to earn the badge (FR-44). \\
 \bottomrule
 \end{tabularx}
@@ -588,20 +588,20 @@ Attribute & Candidate Values & Source \\
 Learner; Teacher; System Administrator &
 FR-02 \\
 
-\class{LearningStage.stageStatus} &
+\class{\makecell[1]{LearningStage.}\\{stageStatus}} &
 Available; In Progress; Completed; Locked &
 FR-27 \\
 
-\class{MissionActivity.activityType} &
+\class{\makecell[1]{MissionActivity.}\\{activityType}} &
 Multiple-choice; Action Selection; Suspicious-Sign Identification;
 Simulated Configuration &
 FR-16--FR-18 \\
 
-\class{LearningTopic.topicName} &
+\class{\makecell[1]{LearningTopic.}\\{topicName}} &
 Account Protection; Privacy; Suspicious Messages and Information &
 FR-56--FR-58 \\
 
-\class{LearningUnit.contentType} &
+\class{\makecell[1]{LearningUnit.}\\{contentType}} &
 Text; Image &
 Section 2.2.2 \\
 \bottomrule
@@ -629,7 +629,7 @@ Concept & Classification & Reason \\
 \midrule
 \endhead
 
-Learning objective & A &
+\makecell[1]{Learning}{ objective} & A &
 Describes the educational purpose of a LearningUnit. \\
 
 Explanation & A &
