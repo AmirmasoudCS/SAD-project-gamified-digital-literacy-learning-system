@@ -1,0 +1,297 @@
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+% Packages
+% --------------------------------------------------
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+% --------------------------------------------------
+% Document
+% --------------------------------------------------
+\begin{document}
+
+\section{Domain Model Classes and Attributes}
+
+This section presents the finalized domain classes and their
+attributes for the Digital Literacy Learning System. The classes
+were identified and refined based on the Software Requirements
+Specification (SRS) and the team's domain modeling decisions.
+
+\subsection{Class and Attribute Specification}
+
+\renewcommand{\arraystretch}{1.35}
+
+\begin{longtable}{
+    >{\raggedright\arraybackslash}p{0.25\textwidth}
+    >{\raggedright\arraybackslash}p{0.67\textwidth}
+}
+\toprule
+\textbf{Class} & \textbf{Attributes} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Class} & \textbf{Attributes} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+\texttt{User}
+&
+\texttt{userId}: Integer \newline
+\texttt{name}: String \newline
+\texttt{email}: String \newline
+\texttt{passwordHash}: String \newline
+\texttt{accountStatus}: AccountStatus
+\\
+\midrule
+
+\texttt{Role}
+&
+\texttt{roleId}: Integer \newline
+\texttt{roleName}: RoleType
+\\
+\midrule
+
+\texttt{LearningUnit}
+&
+\texttt{learningUnitId}: Integer \newline
+\texttt{title}: String \newline
+\texttt{learningObjective}: String \newline
+\texttt{explanation}: String \newline
+\texttt{example}: String \newline
+\texttt{keyPoints}: String
+\\
+\midrule
+
+\texttt{Mission}
+&
+\texttt{missionId}: Integer \newline
+\texttt{currentVersionId}: Integer
+\\
+\midrule
+
+\texttt{MissionVersion}
+&
+\texttt{versionId}: Integer \newline
+\texttt{versionNumber}: Integer \newline
+\texttt{description}: String \newline
+\texttt{topicId}: Integer \newline
+\texttt{scenario}: String \newline
+\texttt{publicationDate}: DateTime \newline
+\texttt{versionStatus}: VersionStatus
+\\
+\midrule
+
+\texttt{MissionActivity}
+&
+\texttt{activityId}: Integer \newline
+\texttt{activityType}: ActivityType \newline
+\texttt{questionText}: String \newline
+\texttt{answerOptions}: List<String> \newline
+\texttt{successCriterion}: String \newline
+\texttt{acceptableState}: String
+\\
+\midrule
+
+\texttt{Feedback}
+&
+\texttt{feedbackId}: Integer \newline
+\texttt{feedbackText}: String \newline
+\texttt{feedbackCondition}: String
+\\
+\midrule
+
+\texttt{LearningPath}
+&
+\texttt{learningPathId}: Integer \newline
+\texttt{title}: String \newline
+\texttt{description}: String
+\\
+\midrule
+
+\texttt{LearningStage}
+&
+\texttt{stageId}: Integer \newline
+\texttt{title}: String \newline
+\texttt{description}: String \newline
+\texttt{stageOrder}: Integer \newline
+\texttt{availabilityStatus}: AvailabilityStatus \newline
+\texttt{completionStatus}: CompletionStatus
+\\
+\midrule
+
+\texttt{MissionAttempt}
+&
+\texttt{attemptId}: Integer \newline
+\texttt{attemptNumber}: Integer \newline
+\texttt{submittedAnswer}: String \newline
+\texttt{result}: AttemptResult \newline
+\texttt{submissionTime}: DateTime \newline
+\texttt{hintsUsed}: Integer \newline
+\texttt{score}: Decimal
+\\
+\midrule
+
+\texttt{ActivityResponse}
+&
+\texttt{responseId}: Integer \newline
+\texttt{submittedAnswer}: String \newline
+\texttt{configuredState}: String \newline
+\texttt{result}: AttemptResult \newline
+\texttt{responseTime}: DateTime
+\\
+\midrule
+
+\texttt{RemedialActivity}
+&
+\texttt{remedialActivityId}: Integer \newline
+\texttt{title}: String \newline
+\texttt{description}: String \newline
+\texttt{instructions}: String
+\\
+\midrule
+
+\texttt{RemedialRule}
+&
+\texttt{ruleId}: Integer \newline
+\texttt{triggerCondition}: String \newline
+\texttt{returnPath}: String \newline
+\texttt{reevaluationCriterion}: String
+\\
+\midrule
+
+\texttt{Skill}
+&
+\texttt{skillId}: Integer \newline
+\texttt{name}: String \newline
+\texttt{description}: String
+\\
+\midrule
+
+\texttt{Badge}
+&
+\texttt{badgeId}: Integer \newline
+\texttt{name}: String \newline
+\texttt{description}: String \newline
+\texttt{achievementCriteria}: String
+\\
+\midrule
+
+\texttt{RewardAllocation}
+&
+\texttt{allocationId}: Integer \newline
+\texttt{allocationDate}: DateTime \newline
+\texttt{rewardType}: RewardType \newline
+\texttt{pointsAwarded}: Decimal (nullable) \newline
+\texttt{allocationReason}: String
+\\
+\midrule
+
+\texttt{LearningTopic}
+&
+\texttt{topicId}: Integer \newline
+\texttt{topicName}: String \newline
+\texttt{description}: String
+\\
+\midrule
+
+\texttt{ErrorCategory}
+&
+\texttt{errorCategoryId}: Integer \newline
+\texttt{categoryName}: String \newline
+\texttt{description}: String
+\\
+\midrule
+
+\texttt{Hint}
+&
+\texttt{hintId}: Integer \newline
+\texttt{hintText}: String \newline
+\texttt{hintOrder}: Integer
+\\
+
+\end{longtable}
+
+\subsection{Additional Modeling Decisions}
+
+The following decisions clarify how certain concepts are represented
+in the domain model:
+
+\begin{itemize}[leftmargin=1.5em]
+
+    \item \textbf{User Roles:}
+    \texttt{User} and \texttt{Role} are independent classes.
+    Learner, Teacher, and System Administrator are represented
+    through role assignments rather than inheritance.
+
+    \item \textbf{Mission Versions:}
+    \texttt{Mission} represents the logical mission, while
+    \texttt{MissionVersion} represents an individual version.
+    The \texttt{currentVersionId} attribute identifies the
+    currently active version of a mission.
+
+    \item \textbf{Activity Answers and Evaluation:}
+    Answer options and success criteria are represented as
+    attributes of \texttt{MissionActivity}, rather than
+    independent classes.
+
+    \item \textbf{Feedback:}
+    \texttt{Feedback} is modeled independently because different
+    feedback messages may be associated with different activities
+    and outcomes.
+
+    \item \textbf{Activity-Level History:}
+    \texttt{ActivityResponse} records individual learner responses
+    to activities within a mission attempt. This preserves
+    activity-level history in addition to the overall
+    \texttt{MissionAttempt} record.
+
+    \item \textbf{Learning Progress:}
+    \texttt{LearningProgress} is not modeled as an independent
+    class. Progress information can be maintained through the
+    relevant learner and learning-path relationships.
+
+    \item \textbf{Hints:}
+    \texttt{Hint} is an independent class because each
+    \texttt{MissionActivity} may provide multiple hints.
+
+    \item \textbf{Reward Allocation:}
+    \texttt{RewardAllocation} records reward-granting events.
+    The \texttt{pointsAwarded} attribute is nullable because
+    a badge allocation does not necessarily involve points.
+
+    \item \textbf{Learning Topics:}
+    \texttt{LearningTopic} is independent so that topics can be
+    managed and extended without changing the structure of
+    missions or learning units.
+
+\end{itemize}
+
+\subsection{Attribute and Type Notes}
+
+The identifiers and basic data types shown above provide a
+consistent representation of the domain concepts. Enumerated
+types such as \texttt{RoleType}, \texttt{ActivityType},
+\texttt{VersionStatus}, and \texttt{RewardType} represent
+predefined values rather than additional domain classes.
+
+The \texttt{topicId} attribute in \texttt{MissionVersion}
+identifies its associated learning topic. Similarly,
+\texttt{currentVersionId} identifies the current version of
+a mission.
+
+The nullable \texttt{pointsAwarded} attribute allows reward
+allocations to represent both point-based rewards and badge
+allocations.
+
+\end{document}
