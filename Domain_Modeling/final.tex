@@ -1,3 +1,4 @@
+
 \documentclass[12pt,a4paper]{article}
 
 % --------------------------------------------------
@@ -73,6 +74,14 @@ Specification (SRS) and the team's domain modeling decisions.
 \\
 \midrule
 
+\texttt{LearningUnitProgress}
+&
+\texttt{progressId}: Integer \newline
+\texttt{studyStatus}: StudyStatus \newline
+\texttt{lastViewedAt}: DateTime
+\\
+\midrule
+
 \texttt{Mission}
 &
 \texttt{missionId}: Integer \newline
@@ -97,7 +106,7 @@ Specification (SRS) and the team's domain modeling decisions.
 \texttt{activityId}: Integer \newline
 \texttt{activityType}: ActivityType \newline
 \texttt{questionText}: String \newline
-\texttt{answerOptions}: List<String> \newline
+\texttt{answerOptions}: List\textless String\textgreater \newline
 \texttt{successCriterion}: String \newline
 \texttt{acceptableState}: String
 \\
@@ -124,7 +133,13 @@ Specification (SRS) and the team's domain modeling decisions.
 \texttt{stageId}: Integer \newline
 \texttt{title}: String \newline
 \texttt{description}: String \newline
-\texttt{stageOrder}: Integer \newline
+\texttt{stageOrder}: Integer
+\\
+\midrule
+
+\texttt{LearningProgress}
+&
+\texttt{progressId}: Integer \newline
 \texttt{availabilityStatus}: AvailabilityStatus \newline
 \texttt{completionStatus}: CompletionStatus
 \\
@@ -238,7 +253,8 @@ in the domain model:
     \texttt{Mission} represents the logical mission, while
     \texttt{MissionVersion} represents an individual version.
     The \texttt{currentVersionId} attribute identifies the
-    currently active version of a mission.
+    currently active version of a mission. Historical attempts
+    remain associated with the version used during submission.
 
     \item \textbf{Activity Answers and Evaluation:}
     Answer options and success criteria are represented as
@@ -257,9 +273,22 @@ in the domain model:
     \texttt{MissionAttempt} record.
 
     \item \textbf{Learning Progress:}
-    \texttt{LearningProgress} is not modeled as an independent
-    class. Progress information can be maintained through the
-    relevant learner and learning-path relationships.
+    \texttt{LearningProgress} represents the progress of an
+    individual learner through a learning stage. It records
+    learner-specific availability and completion statuses,
+    rather than assigning these statuses directly to
+    \texttt{LearningStage}.
+
+    \item \textbf{Learning Unit Study History:}
+    \texttt{LearningUnitProgress} records an individual learner's
+    study status for a learning unit and the time it was last
+    viewed. This separates content-viewing history from
+    learning-stage completion and skill achievement.
+
+    \item \textbf{Learning Units and Missions:}
+    Each \texttt{LearningUnit} is associated with one or more
+    related \texttt{Mission} instances. A mission may also be
+    associated with multiple learning units.
 
     \item \textbf{Hints:}
     \texttt{Hint} is an independent class because each
@@ -273,7 +302,20 @@ in the domain model:
     \item \textbf{Learning Topics:}
     \texttt{LearningTopic} is independent so that topics can be
     managed and extended without changing the structure of
-    missions or learning units.
+    missions or learning units. Each mission version is
+    associated with a learning topic.
+
+    \item \textbf{Prerequisites:}
+    Learning stages and missions may have prerequisite
+    relationships with other stages and missions, respectively.
+    These relationships represent progression requirements
+    within the learning system.
+
+    \item \textbf{Remedial Learning:}
+    Remedial activities are associated with skills and error
+    categories to address identified learning difficulties.
+    Remedial rules specify the conditions for recommending
+    these activities and the subsequent return path.
 
 \end{itemize}
 
@@ -281,9 +323,12 @@ in the domain model:
 
 The identifiers and basic data types shown above provide a
 consistent representation of the domain concepts. Enumerated
-types such as \texttt{RoleType}, \texttt{ActivityType},
-\texttt{VersionStatus}, and \texttt{RewardType} represent
-predefined values rather than additional domain classes.
+types such as \texttt{AccountStatus}, \texttt{RoleType},
+\texttt{StudyStatus}, \texttt{ActivityType},
+\texttt{VersionStatus}, \texttt{AvailabilityStatus},
+\texttt{CompletionStatus}, \texttt{AttemptResult}, and
+\texttt{RewardType} represent predefined values rather than
+additional domain classes.
 
 The \texttt{topicId} attribute in \texttt{MissionVersion}
 identifies its associated learning topic. Similarly,
@@ -293,5 +338,10 @@ a mission.
 The nullable \texttt{pointsAwarded} attribute allows reward
 allocations to represent both point-based rewards and badge
 allocations.
+
+The \texttt{LearningProgress} and \texttt{LearningUnitProgress}
+classes are associated with individual learners through
+\texttt{User} relationships. Their records therefore represent
+learner-specific progress and study history.
 
 \end{document}
