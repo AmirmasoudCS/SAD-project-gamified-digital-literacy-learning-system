@@ -1,0 +1,950 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% --------------------------------------------------
+% Packages
+% --------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!50!black,
+    urlcolor=blue!50!black,
+    pdftitle={Domain Modeling: Candidate Classes and Attributes},
+    pdfauthor={System Analysis and Design Project Team}
+}
+
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.2}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\class}[1]{\texttt{#1}}
+\newcommand{\req}[1]{\texttt{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{System Analysis and Design Project}
+\rhead{Domain Modeling}
+\cfoot{\thepage}
+
+% --------------------------------------------------
+% Document Information
+% --------------------------------------------------
+\title{
+    \textbf{Domain Modeling: Candidate Classes and Attributes}\\
+    \large Digital Literacy Learning System
+}
+\author{System Analysis and Design Project Team}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This document presents an initial identification and classification
+of domain concepts for the Digital Literacy Learning System.
+
+The analysis is based on the finalized Software Requirements
+Specification (SRS), Chapter 5 slides on Domain Modeling, and
+the Phase 1 project guide.
+
+The scope is limited to identifying candidate classes, attributes,
+attribute values, and concepts that should not be modeled as
+independent classes.
+
+The UML domain class diagram is deliberately deferred until
+the team reviews and approves this classification.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ==================================================
+\section{Purpose and Scope}
+% ==================================================
+
+The purpose of domain modeling is to establish a shared conceptual
+understanding of the application domain.
+
+A domain model represents domain concepts, their attributes,
+and their relationships through a UML class diagram.
+
+This document covers the initial classification work only.
+It does not define software architecture, database tables,
+user-interface components, implementation classes, or operations.
+
+The proposed classes and attributes are candidates for team review,
+not a finalized design.
+
+% ==================================================
+\section{Source Materials}
+% ==================================================
+
+The analysis uses the following project sources:
+
+\begin{itemize}
+    \item \textbf{Finalized SRS:}
+    \texttt{srs.pdf}
+
+    \item \textbf{Chapter 5 slides:}
+    \texttt{chapter 5 - 2slides.pdf}
+
+    \item \textbf{Phase 1 guide:}
+    \texttt{Phase1\_Guide\_LLM\_Report.docx}
+\end{itemize}
+
+The SRS Data Requirements (DATA-001 through DATA-012)
+provide a useful index of information maintained by the system.
+
+However, these data categories are not automatically treated
+as classes. Each concept is evaluated using the domain-modeling
+guidelines.
+
+% ==================================================
+\section{Classification Approach}
+% ==================================================
+
+The Phase 1 guide requires brainstorming results to be
+classified using the following codes:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{1.5cm}Y}
+\toprule
+Code & Meaning \\
+\midrule
+C  & Class \\
+A  & Attribute \\
+V  & Attribute value \\
+AS & Association \\
+AG & Aggregation (part-of relationship) \\
+AC & Association class \\
+I  & Inheritance (generalization/specialization) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+According to Chapter 5, the main distinction between a class
+and an attribute is independent existence.
+
+A class represents an object or concept with an independent
+existence in the application domain.
+
+An attribute describes an object or stores information about
+its state.
+
+An attribute value is a possible value of an attribute and
+should not automatically become a separate class.
+
+The slides also define:
+
+\begin{itemize}
+    \item \textbf{Association:} A relationship between classes.
+    \item \textbf{Aggregation:} A part-of relationship between objects.
+    \item \textbf{Inheritance:} A generalization/specialization
+    relationship between concepts.
+\end{itemize}
+
+% ==================================================
+\section{Candidate Classes}
+% ==================================================
+
+The following 19 concepts are proposed as initial candidate classes.
+
+The evidence status distinguishes concepts explicitly supported
+by the SRS from concepts inferred during analysis.
+
+\small
+\begin{longtable}{p{0.8cm}p{3cm}p{1.8cm}p{8cm}}
+\toprule
+ID & Candidate Class & Evidence & Rationale \\
+\midrule
+\endfirsthead
+
+\toprule
+ID & Candidate Class & Evidence & Rationale \\
+\midrule
+\endhead
+
+C01 & \class{User} & Explicit &
+The SRS requires user accounts, authentication, and account
+management (DATA-001, FR-01--FR-06). \\
+
+C02 & \class{Role} & Explicit &
+Roles are maintained and assigned to users. The SRS identifies
+Learner, Teacher, and System Administrator (FR-02). \\
+
+C03 & \class{LearningUnit} & Explicit &
+Learning units contain objectives, explanations, examples,
+key points, and related missions (FR-07--FR-12, DATA-002). \\
+
+C04 & \class{Mission} & Explicit &
+Missions contain hypothetical scenarios and are managed
+by teachers (FR-13--FR-24, DATA-003). \\
+
+C05 & \class{MissionVersion} & Explicit &
+Published versions must remain identifiable in historical
+attempts (FR-24, DATA-003, DATA-012). \\
+
+C06 & \class{MissionActivity} & Explicit &
+A mission contains questions or activities (FR-15, DATA-004). \\
+
+C07 & \class{AnswerOption} & Explicit &
+The system supports predefined answer options and selected
+actions (FR-16--FR-19). \\
+
+C08 & \class{SuccessCriterion} & Explicit &
+Each activity defines a success criterion used in evaluation
+(FR-20, DATA-005). \\
+
+C09 & \class{Feedback} & Explicit &
+Activities define feedback for relevant answer outcomes
+(FR-21, DATA-005). \\
+
+C10 & \class{LearningPath} & Explicit &
+The system provides an organized learning path for learners
+(FR-25). \\
+
+C11 & \class{LearningStage} & Explicit &
+Learning paths contain stages with statuses and prerequisite
+relationships (FR-26--FR-29, DATA-006). \\
+
+C12 & \class{MissionAttempt} & Explicit &
+Each learner attempt is recorded with its result, time,
+number, submitted answer, and hints used
+(FR-34--FR-36, DATA-007--DATA-008). \\
+
+C13 & \class{RemedialActivity} & Explicit &
+Additional activities address particular skills or
+error categories (FR-37--FR-41, DATA-011). \\
+
+C14 & \class{RemedialRule} & Explicit &
+Recommendation trigger conditions and remedial rules
+must be maintained (FR-38--FR-42, DATA-011). \\
+
+C15 & \class{Skill} & Explicit &
+The SRS requires skill achievement records and associates
+remedial activities with specific skills (DATA-009). \\
+
+C16 & \class{Badge} & Explicit &
+Skill badges are awarded when defined achievement
+conditions are satisfied (FR-44, DATA-010). \\
+
+C17 & \class{RewardAllocation} & Explicit &
+Reward allocation events must be recorded and duplicate
+allocation prevented (FR-48--FR-49, DATA-010). \\
+
+C18 & \class{LearningProgress} & Explicit &
+Learner progress and skill achievement records must be
+maintained separately from game score (DATA-009). \\
+
+C19 & \class{LearningTopic} & Inferred &
+The SRS constrains content to three educational topics.
+A reusable topic concept is a reasonable modeling
+interpretation (FR-56--FR-58). \\
+
+\bottomrule
+\end{longtable}
+\normalsize
+
+\textbf{Important:} These are candidate classes, not a final
+commitment to 19 classes. Some concepts may be represented as
+attributes or associations after further review.
+
+In particular, \class{LearningProgress}, \class{SuccessCriterion},
+and \class{Feedback} require additional discussion.
+
+% ==================================================
+\section{Candidate Attributes}
+% ==================================================
+
+The following tables identify the proposed attributes of
+each candidate class.
+
+The status column distinguishes information explicitly
+supported by the SRS from fields inferred during modeling.
+
+\subsection{User and Role Management}
+
+\textbf{C01 -- \class{User}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+userId & Inferred &
+Identifier to distinguish user accounts. \\
+
+username & Inferred &
+Login name; a specific username field is not prescribed. \\
+
+accountStatus & Supported &
+The SRS requires account activation/deactivation
+and account status management (FR-04). \\
+
+authenticationCredential & Supported &
+Authentication is required (FR-01). The SRS does not
+prescribe a particular credential representation. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C02 -- \class{Role}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+roleId & Inferred &
+Identifier for a role. \\
+
+roleName & Explicit &
+Name of the assigned role (FR-02). \\
+
+description & Inferred &
+Optional description of the role's responsibilities. \\
+\bottomrule
+\end{tabularx}
+
+The SRS identifies the following values for
+\class{Role.roleName}:
+
+\begin{itemize}
+    \item Learner
+    \item Teacher
+    \item System Administrator
+\end{itemize}
+
+A user may hold more than one authorized role (FR-06).
+Therefore, \class{User} and \class{Role} should initially
+be modeled as separate classes connected by an association.
+
+\subsection{Learning Content and Missions}
+
+\textbf{C03 -- \class{LearningUnit}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+learningUnitId & Inferred & Identifier for the learning unit. \\
+title & Inferred & Readable title. \\
+learningObjective & Explicit & Educational objective (FR-08). \\
+explanation & Explicit & Short educational explanation (FR-08). \\
+example & Explicit & Relevant educational example (FR-08). \\
+keyPoints & Explicit & Important learning points (FR-08). \\
+contentType & Supported & Content may consist of text and images. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C04 -- \class{Mission}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+missionId & Inferred & Identifier for a mission. \\
+title & Supported & Title of the mission. \\
+scenario & Explicit & Hypothetical situation (FR-13). \\
+description & Inferred & Optional explanatory description. \\
+publicationStatus & Supported & Indicates whether the mission is published. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C05 -- \class{MissionVersion}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+versionId & Inferred & Identifier for a published version. \\
+versionNumber & Inferred & Human-readable version number. \\
+publicationDate & Inferred & Possible publication date. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C06 -- \class{MissionActivity}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+activityId & Inferred & Identifier for an activity. \\
+activityType & Explicit concept &
+Type of activity, such as multiple-choice or action selection. \\
+description & Supported &
+Instructions or description for the activity. \\
+acceptableState & Explicit concept &
+Expected acceptable answer or configuration (FR-19). \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C07 -- \class{AnswerOption}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+optionId & Inferred & Identifier for an answer option. \\
+optionText & Explicit concept & Displayed answer or action. \\
+isAcceptable & Supported &
+Indicates whether the option is acceptable. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C08 -- \class{SuccessCriterion}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+criterionId & Inferred & Identifier for the criterion. \\
+description & Explicit &
+Condition defining successful completion of an activity (FR-20). \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C09 -- \class{Feedback}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+feedbackId & Inferred & Identifier for feedback. \\
+message & Explicit concept & Feedback content (FR-21). \\
+outcomeType & Inferred &
+Optional classification of the answer outcome to which feedback applies. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Learning Paths, Attempts, and Progress}
+
+\textbf{C10 -- \class{LearningPath}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+learningPathId & Inferred & Identifier for a learning path. \\
+title & Inferred & Optional display title. \\
+description & Inferred & Optional description. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C11 -- \class{LearningStage}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+stageId & Inferred & Identifier for a stage. \\
+sequenceNumber & Inferred & Position in the learning path. \\
+stageStatus & Explicit &
+Current stage status (FR-27). \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C12 -- \class{MissionAttempt}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+attemptId & Inferred & Identifier for an individual attempt. \\
+attemptNumber & Explicit & Attempt sequence number. \\
+submittedAnswer & Explicit & Answer submitted by the learner. \\
+result & Explicit & Evaluation result. \\
+submissionTime & Explicit & Submission time. \\
+hintsUsed & Explicit & Number of hints used. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C18 -- \class{LearningProgress}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+progressId & Inferred & Identifier if progress is a separate record. \\
+studyStatus & Explicit concept &
+Whether a learner has viewed a learning unit (FR-11). \\
+educationalStatus & Explicit concept &
+Represents educational progress and achievement. \\
+gameScore & Explicit concept &
+Accumulated game points, separate from educational achievement. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Remedial Activities and Skills}
+
+\textbf{C13 -- \class{RemedialActivity}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+remedialActivityId & Inferred & Identifier for the activity. \\
+title & Inferred & Optional display title. \\
+description & Explicit concept & Description of the activity. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C14 -- \class{RemedialRule}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+ruleId & Inferred & Identifier for a rule. \\
+triggerCondition & Explicit &
+Condition that triggers a recommendation. \\
+returnPath & Explicit concept &
+Method of returning to the main learning path. \\
+reevaluationCriterion & Explicit concept &
+Condition for evaluating the learner again. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C15 -- \class{Skill}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+skillId & Inferred & Identifier for a skill. \\
+skillName & Explicit concept & Name of the skill. \\
+description & Inferred & Optional skill description. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Gamification and Educational Topics}
+
+\textbf{C16 -- \class{Badge}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+badgeId & Inferred & Identifier for a badge. \\
+badgeName & Inferred & Display name of the badge. \\
+description & Inferred & Optional badge description. \\
+achievementCondition & Explicit concept &
+Condition required to earn the badge (FR-44). \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C17 -- \class{RewardAllocation}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+allocationId & Inferred & Identifier for an allocation event. \\
+allocationTime & Inferred & Time of reward allocation. \\
+rewardEventId & Supported concept &
+Identifier for the event used to prevent duplicate allocation. \\
+pointsAwarded & Explicit concept &
+Number of points awarded according to predefined rules. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{C19 -- \class{LearningTopic}}
+
+\begin{tabularx}{\textwidth}{p{3cm}p{2cm}Y}
+\toprule
+Attribute & Status & Explanation \\
+\midrule
+topicId & Inferred & Identifier if topics are modeled as reusable objects. \\
+topicName & Explicit concept & Educational topic name. \\
+description & Inferred & Optional topic description. \\
+\bottomrule
+\end{tabularx}
+
+% ==================================================
+\section{Attribute Values}
+% ==================================================
+
+The following concepts are values of attributes rather than
+independent classes in the initial classification.
+
+\begin{tabularx}{\textwidth}{p{3.5cm}p{5cm}Y}
+\toprule
+Attribute & Candidate Values & Source \\
+\midrule
+\class{Role.roleName} &
+Learner; Teacher; System Administrator &
+FR-02 \\
+
+\class{LearningStage.stageStatus} &
+Available; In Progress; Completed; Locked &
+FR-27 \\
+
+\class{MissionActivity.activityType} &
+Multiple-choice; Action Selection; Suspicious-Sign Identification;
+Simulated Configuration &
+FR-16--FR-18 \\
+
+\class{LearningTopic.topicName} &
+Account Protection; Privacy; Suspicious Messages and Information &
+FR-56--FR-58 \\
+
+\class{LearningUnit.contentType} &
+Text; Image &
+Section 2.2.2 \\
+\bottomrule
+\end{tabularx}
+
+These values may be represented as enumerated attribute values
+in a later design.
+
+% ==================================================
+\section{Other Extracted Concepts}
+% ==================================================
+
+Not every noun or noun phrase in the SRS should become a class.
+
+The following decisions help prevent unnecessary classes.
+
+\begin{longtable}{p{3cm}p{2.3cm}p{8cm}}
+\toprule
+Concept & Classification & Reason \\
+\midrule
+\endfirsthead
+
+\toprule
+Concept & Classification & Reason \\
+\midrule
+\endhead
+
+Learning objective & A &
+Describes the educational purpose of a LearningUnit. \\
+
+Explanation & A &
+Content belonging to a LearningUnit. \\
+
+Example & A &
+Educational content belonging to a LearningUnit. \\
+
+Key points & A &
+Educational content belonging to a LearningUnit. \\
+
+Scenario & A &
+Describes the hypothetical situation of a Mission. \\
+
+Attempt number & A &
+State information recorded by MissionAttempt. \\
+
+Submission time & A &
+State information recorded by MissionAttempt. \\
+
+Hints used & A &
+Numerical information recorded by MissionAttempt. \\
+
+Submitted answer & A / Possible association &
+A value recorded for an attempt. Reconsider if answers
+need independent identities or structure. \\
+
+Stage status & A &
+Describes the state of LearningStage. \\
+
+Publication status & A &
+Describes the state of Mission. \\
+
+Game points & A &
+A numerical score/value. Reward allocation is modeled separately. \\
+
+Account Protection & V &
+A value of LearningTopic.topicName. \\
+
+Privacy & V &
+A value of LearningTopic.topicName. \\
+
+Suspicious Messages and Information & V &
+A value of LearningTopic.topicName. \\
+
+Available / In Progress / Completed / Locked & V &
+Values of LearningStage.stageStatus. \\
+
+Prerequisite & AS &
+A relationship between learning stages or missions. \\
+
+Report & Excluded initially &
+The SRS requires reports as outputs, but not necessarily
+independently maintained report entities. \\
+
+Hint & A / Excluded initially &
+The SRS requires the number of hints used, not individual
+hint records. \\
+
+Error category & Candidate / Unresolved &
+May become a class if the team requires a reusable catalog
+of error categories. \\
+
+\bottomrule
+\end{longtable}
+
+% ==================================================
+\section{Relationship Candidates}
+% ==================================================
+
+The following relationships are suggested by the SRS.
+
+They will be examined in the next stage before the UML diagram
+is constructed.
+
+\begin{longtable}{p{4cm}p{2cm}p{7.5cm}}
+\toprule
+Candidate Relationship & Type & Evidence / Note \\
+\midrule
+\endfirsthead
+
+\toprule
+Candidate Relationship & Type & Evidence / Note \\
+\midrule
+\endhead
+
+User -- Role & AS &
+A user may hold multiple roles (FR-05--FR-06). \\
+
+User/Teacher -- LearningUnit & AS &
+Teachers create and manage learning units (FR-07--FR-10). \\
+
+LearningUnit -- Mission & AS &
+Learning units are connected to related missions (FR-09). \\
+
+Mission -- MissionVersion & AG or AS &
+A version belongs to a mission conceptually. Confirm
+whether aggregation is appropriate. \\
+
+MissionVersion -- MissionActivity & AG &
+Activities are components of a mission definition/version. \\
+
+MissionActivity -- AnswerOption & AG or AS &
+Options are defined for activities. \\
+
+MissionActivity -- SuccessCriterion & AS or AG &
+Each activity defines a success criterion. \\
+
+MissionActivity -- Feedback & AS or AG &
+Each activity defines feedback for relevant outcomes. \\
+
+LearningPath -- LearningStage & AG &
+Stages make up an organized learning path. \\
+
+LearningStage -- LearningStage & AS &
+A stage may have prerequisite stages. \\
+
+User/Learner -- MissionAttempt & AS &
+Attempts are recorded for learners. \\
+
+MissionVersion -- MissionAttempt & AS &
+Each attempt preserves the relevant mission version. \\
+
+User/Learner -- LearningProgress & AS &
+Progress is maintained for each learner. \\
+
+RemedialRule -- RemedialActivity & AS &
+Rules identify activities to recommend. \\
+
+RemedialActivity -- Skill & AS &
+Remedial activities are associated with particular skills. \\
+
+User/Learner -- Badge & AS / Possible AC &
+Badges are awarded to learners. Award details may require
+an association class. \\
+
+RewardAllocation -- User/Learner & AS &
+Reward allocation events are recorded. \\
+
+LearningUnit/Mission -- LearningTopic & AS &
+Proposed if reusable topic categorization is approved. \\
+
+\bottomrule
+\end{longtable}
+
+\textbf{Association-class consideration:}
+
+The SRS requires reward allocation records and duplicate
+prevention.
+
+The current candidate \class{RewardAllocation} captures this
+as a separate event class.
+
+During UML modeling, the team should decide whether it is
+better represented as a standalone event class or as an
+association class between the learner and the awarded reward.
+
+Both representations should not be modeled simultaneously
+without a clear reason.
+
+% ==================================================
+\section{Potential Inheritance}
+% ==================================================
+
+The SRS identifies three user roles:
+
+\begin{itemize}
+    \item Learner
+    \item Teacher
+    \item System Administrator
+\end{itemize}
+
+However, it also states that a user may hold multiple authorized
+roles (FR-06).
+
+Therefore, the initial recommendation is:
+
+\begin{itemize}
+    \item Model \class{User} and \class{Role} as separate classes.
+    \item Connect them through an association.
+    \item Treat the three roles as values of
+    \class{Role.roleName}.
+    \item Do not introduce inheritance from \class{User}
+    to three mutually exclusive subclasses unless the
+    Chapter 5 IS-A and conformance tests are satisfied.
+\end{itemize}
+
+No other inheritance relationship is clearly required
+by the current SRS.
+
+% ==================================================
+\section{Assumptions and Open Decisions}
+% ==================================================
+
+\subsection{Inferred Information}
+
+The SRS specifies information categories and required behavior,
+but does not define every field or identifier.
+
+Fields such as:
+
+\begin{itemize}
+    \item userId
+    \item missionId
+    \item versionNumber
+    \item allocationId
+    \item learningPathId
+\end{itemize}
+
+are proposed modeling fields.
+
+They are included to make candidate classes distinguishable,
+not because the SRS explicitly mandates those exact names.
+
+The SRS requires authentication but does not prescribe a
+particular username/password data structure.
+
+If password-based authentication is selected, passwords
+must not be stored in plaintext.
+
+\subsection{Open Decisions for the Team}
+
+\begin{enumerate}
+
+    \item \textbf{LearningProgress:}
+
+    Should progress be a separate class, or should progress
+    be represented through learner-stage and learner-skill
+    associations?
+
+    \item \textbf{SuccessCriterion and Feedback:}
+
+    Do these concepts have independent identities and reusable
+    definitions, or are they simply attributes/parts of
+    MissionActivity?
+
+    \item \textbf{LearningTopic:}
+
+    Is a reusable topic entity useful, or are the three fixed
+    topics simply values of a topic attribute?
+
+    \item \textbf{ErrorCategory:}
+
+    Does the team need a reusable catalog of error categories,
+    or is an error category merely a label used by remedial rules?
+
+    \item \textbf{AnswerOption and Submitted Answer:}
+
+    Does an attempt refer to a predefined option, store a
+    selected value, or support both?
+
+    \item \textbf{RewardAllocation:}
+
+    Should this be modeled as a separate event class or
+    as an association class?
+
+    \item \textbf{Aggregation:}
+
+    The team should use aggregation only where the
+    part-of meaning is genuinely intended. Otherwise,
+    a regular association should be used.
+
+\end{enumerate}
+
+% ==================================================
+\section{Recommended Next Step}
+% ==================================================
+
+The next deliverable should be the formal brainstorming
+and classification table required by the Phase 1 guide.
+
+It should include:
+
+\begin{itemize}
+    \item A unique phrase ID.
+    \item The exact extracted phrase.
+    \item Its location in the SRS.
+    \item The classification code (C, A, V, AS, AG, AC, or I).
+    \item The owner class for each attribute.
+    \item The related attribute for each attribute value.
+    \item The applicable Chapter 5 rule number.
+    \item A short classification rationale.
+    \item Whether the concept is explicit, inferred, synonymous,
+    or excluded.
+\end{itemize}
+
+After the team approves this table, the candidate class list
+and relationship decisions can be converted into a UML
+domain class diagram.
+
+The diagram should show classes, important attributes,
+relationships, and multiplicities.
+
+It should not include operations or technical
+UI/database classes.
+
+% ==================================================
+\section{References}
+% ==================================================
+
+\begin{enumerate}
+
+    \item Digital Literacy Learning System.
+    \textit{Software Requirements Specification},
+    finalized project version, \texttt{srs.pdf}.
+
+    \item Kung, David.
+    \textit{Object-Oriented Software Engineering:
+    An Agile Unified Methodology},
+    Chapter 5: Domain Modeling.
+    Course slides: \texttt{chapter 5 - 2slides.pdf}.
+
+    \item Shahrekord University, Computer Engineering Department.
+    \textit{Phase 1 Project Guide: Digital Literacy Learning System},
+    \texttt{Phase1\_Guide\_LLM\_Report.docx}.
+
+\end{enumerate}
+
+\end{document}
