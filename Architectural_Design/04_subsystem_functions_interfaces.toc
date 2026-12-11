@@ -1,0 +1,9 @@
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
+\contentsline {section}{\numberline {2}Architectural Decomposition}{2}{section.2}%
+\contentsline {section}{\numberline {3}Subsystem Responsibilities and Interfaces}{2}{section.3}%
+\contentsline {section}{\numberline {4}Allocation of Educational Domain Requirements}{5}{section.4}%
+\contentsline {section}{\numberline {5}Main Subsystem Interaction}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Learner Completes and Submits a Mission}{6}{subsection.5.1}%
+\contentsline {section}{\numberline {6}Package Diagram}{7}{section.6}%
+\contentsline {section}{\numberline {7}Architectural Decisions and Assumptions}{8}{section.7}%
+\contentsline {section}{\numberline {8}Source Basis}{8}{section.8}%
