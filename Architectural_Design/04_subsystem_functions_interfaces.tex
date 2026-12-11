@@ -1,0 +1,555 @@
+
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+% Packages
+% --------------------------------------------------
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{ragged2e}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\usetikzlibrary{positioning, arrows.meta, shapes, fit}
+
+% --------------------------------------------------
+% Formatting
+% --------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\arraystretch}{1.25}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\title{\textbf{Chapter 6: Architectural Design}\\
+Step 4 -- Specify Subsystem Functions and Interfaces}
+\author{Digital Literacy Learning System}
+\date{}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% ==================================================
+\section{Introduction}
+% ==================================================
+
+This step specifies the responsibilities, allocated requirements,
+inputs, outputs, and interactions of the subsystems in the proposed
+architecture of the Digital Literacy Learning System.
+
+The system follows an N-Tier architectural style. Its logical
+architecture consists of a unified Graphical User Interface Layer,
+a Controller Layer, a Business Objects Layer, a Database Layer,
+and a Network Communication Layer.
+
+The Business Objects Layer is divided into eight logical functional
+subsystems corresponding to the major functional areas identified
+in the Software Requirements Specification (SRS).
+
+These are logical responsibilities. They do not imply that each
+subsystem must be implemented as an independent application,
+service, or deployable component.
+
+% ==================================================
+\section{Architectural Decomposition}
+% ==================================================
+
+The proposed architecture contains the following layers and
+responsibilities:
+
+\begin{enumerate}[label=\arabic*.]
+
+    \item \textbf{Graphical User Interface Layer:}
+    Provides one unified web interface for learners, teachers,
+    and system administrators. The available functions and views
+    depend on the authenticated user's authorized role.
+
+    \item \textbf{Controller Layer:}
+    Receives and coordinates user requests, checks authentication
+    and authorization, validates requests, and directs operations
+    to the appropriate business functionality.
+
+    \item \textbf{Business Objects Layer:}
+    Contains the eight logical business subsystems responsible
+    for user and role management, learning content, missions,
+    learning paths, evaluation, remedial activities, rewards,
+    and progress reporting.
+
+    \item \textbf{Database Layer:}
+    Provides persistent storage and retrieval for users, roles,
+    learning content, missions, mission attempts, evaluation
+    results, progress, and rewards. Persistence is treated as
+    a supporting architectural responsibility rather than an
+    additional business subsystem.
+
+    \item \textbf{Network Communication Layer:}
+    Supports communication between the browser-based interface
+    and application services. When deployed over a network,
+    communication containing credentials or private learner
+    information must use an appropriate secure mechanism.
+
+\end{enumerate}
+
+% ==================================================
+\section{Subsystem Responsibilities and Interfaces}
+% ==================================================
+
+The following table defines the proposed logical responsibilities
+and interfaces of the eight business subsystems.
+
+\small
+\begin{longtable}{
+    P{2.6cm}
+    P{3.5cm}
+    P{2.0cm}
+    P{2.3cm}
+    P{2.3cm}
+    P{3.0cm}
+}
+\caption{Business subsystem responsibilities and interfaces}
+\\
+\toprule
+\textbf{Subsystem} &
+\textbf{Main responsibilities} &
+\textbf{Allocated requirements} &
+\textbf{Inputs} &
+\textbf{Outputs} &
+\textbf{Interactions}
+\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Subsystem} &
+\textbf{Main responsibilities} &
+\textbf{Allocated requirements} &
+\textbf{Inputs} &
+\textbf{Outputs} &
+\textbf{Interactions}
+\\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+User and Role Management
+&
+Authenticate users, manage user accounts and roles, and enforce role-based access restrictions.
+&
+FR-01--FR-06
+&
+Credentials, user account information, role assignments, access requests.
+&
+Authentication result, user identity, authorized roles, account and role information.
+&
+Controller Layer for authentication and authorization; Database Layer for user and role records.
+\\
+
+Learning Content Management
+&
+Allow teachers to create and manage learning units, associate units with missions, and maintain learner viewing records.
+&
+FR-07--FR-12
+&
+Learning objectives, explanations, examples, key points, unit information, learner viewing requests.
+&
+Learning units, associated mission references, publication or editing results, viewing status.
+&
+User and Role Management for access control; Mission Management for associations; Database Layer for content and viewing records.
+\\
+
+Mission Management
+&
+Allow teachers to create and configure hypothetical missions, activities, answer options, acceptable answers, success criteria, feedback rules, and prerequisites. Preserve published mission versions.
+&
+FR-13--FR-24
+&
+Mission scenarios, activities, answer options, acceptable states, success criteria, feedback rules, prerequisite definitions.
+&
+Published mission definitions, mission activities, mission versions, prerequisite information, validation results.
+&
+Learning Content Management for related learning units; Learning Path Management for prerequisites; Mission Evaluation and Feedback for evaluation definitions; Database Layer for mission records and versions.
+\\
+
+Learning Path Management
+&
+Provide organized learning paths, determine mission availability, track stage status, and unlock stages only when educational criteria are satisfied.
+&
+FR-25--FR-29
+&
+Learner identity, mission prerequisites, learner history, educational achievement status.
+&
+Available missions, locked and completed stage statuses, updated learning-path state.
+&
+Mission Management for mission and prerequisite definitions; Progress Tracking and Reporting for learner history and achievement information; Database Layer for learning-path records.
+\\
+
+Mission Evaluation and Feedback
+&
+Evaluate submitted answers and simulated configurations using predefined criteria, provide feedback, manage hints and retries, and record attempt results.
+&
+FR-30--FR-36
+&
+Submitted answers or simulated settings, mission version, acceptable answers, success criteria, retry rules, hint requests.
+&
+Evaluation result, feedback, attempt information, hint usage, retry eligibility.
+&
+Mission Management for mission definitions; Remedial Activity Management for error-related information; Progress Tracking and Reporting for attempt records; Gamification and Rewards for evaluated results.
+\\
+
+Remedial Activity Management
+&
+Manage remedial activities and recommendation rules, recommend activities when configured conditions are met, and support return to the main learning path.
+&
+FR-37--FR-42
+&
+Learner errors, repeated-error history, skill or error categories, remedial rules, remedial completion results.
+&
+Recommended remedial activities, recommendation reasons, remedial completion status, return-path information.
+&
+Mission Evaluation and Feedback for evaluation outcomes; Learning Path Management for the return path; Progress Tracking and Reporting for learner history; Database Layer for remedial records and rules.
+\\
+
+Gamification and Rewards
+&
+Calculate and allocate points and badges according to predefined rules, enforce repeated-attempt limits, prevent duplicate rewards, and record reward events.
+&
+FR-43--FR-49
+&
+Evaluated mission results, attempt information, reward rules, achievement conditions, existing reward events.
+&
+Points, badges, reward allocation results, reward event records.
+&
+Mission Evaluation and Feedback for evaluated attempts; Progress Tracking and Reporting for learner progress and reward history; Database Layer for reward records.
+\\
+
+Progress Tracking and Reporting
+&
+Maintain learner progress and mission attempt history, provide learners with their progress and rewards, and provide authorized teachers with educational reports.
+&
+FR-50--FR-55
+&
+Mission attempts, evaluation results, achievement information, reward events, report requests, user roles.
+&
+Learner progress, attempt history, learner dashboards, teacher reports, common-error and difficult-mission information.
+&
+Mission Evaluation and Feedback for attempt results; Learning Path Management for learning-path status; Gamification and Rewards for reward records; User and Role Management for report access restrictions; Database Layer for persistent records.
+\\
+
+\end{longtable}
+\normalsize
+
+% ==================================================
+\section{Allocation of Educational Domain Requirements}
+% ==================================================
+
+The SRS also defines requirements for the three educational
+digital literacy topics. These requirements are not assigned
+to a separate business subsystem because they describe the
+educational content that the platform must support.
+
+Their proposed allocation is as follows:
+
+\begin{itemize}
+    \item \textbf{FR-56 -- Account protection:}
+    Allocated to Learning Content Management and Mission Management.
+    These subsystems manage learning units and hypothetical missions
+    related to password selection, multi-factor authentication,
+    and signs of unauthorized account access.
+
+    \item \textbf{FR-57 -- Privacy:}
+    Allocated to Learning Content Management and Mission Management.
+    These subsystems manage learning units and hypothetical missions
+    related to personal information sharing, privacy settings,
+    and application permissions.
+
+    \item \textbf{FR-58 -- Suspicious messages and information:}
+    Allocated to Learning Content Management and Mission Management.
+    These subsystems manage learning units and hypothetical missions
+    related to fraudulent messages, suspicious links, and source
+    credibility.
+\end{itemize}
+
+The educational domain requirements therefore influence the content
+and mission definitions rather than introducing additional
+architectural subsystems.
+
+% ==================================================
+\section{Main Subsystem Interaction}
+% ==================================================
+
+\subsection{Learner Completes and Submits a Mission}
+
+The main interaction selected for this architecture is the process
+in which a learner opens a mission, completes its activities,
+submits an answer, and receives the evaluation result and updated
+learning information.
+
+The process demonstrates how the business subsystems collaborate
+to provide the platform's core educational functionality.
+
+\begin{enumerate}[label=\arabic*.]
+
+    \item \textbf{Mission request:}
+    The learner selects a mission through the unified web interface.
+    The request is passed through the Network Communication Layer
+    to the Controller Layer.
+
+    \item \textbf{Authentication and authorization:}
+    The Controller Layer uses User and Role Management to verify
+    the learner's identity and confirm that the requested operation
+    is permitted.
+
+    \item \textbf{Mission availability:}
+    Learning Path Management checks the learner's history and
+    the mission's prerequisites to determine whether the mission
+    is available.
+
+    \item \textbf{Mission retrieval:}
+    If the mission is available, Mission Management provides
+    the published mission definition, including the applicable
+    version and its activities.
+
+    \item \textbf{Submission:}
+    The learner completes the mission and submits the answers
+    or simulated configuration through the interface.
+
+    \item \textbf{Evaluation:}
+    Mission Evaluation and Feedback compares the submission
+    with the predefined acceptable answers, configurations,
+    and success criteria. It produces the evaluation result
+    and corresponding feedback.
+
+    \item \textbf{Attempt recording:}
+    The attempt number, submitted answer, submission time,
+    and evaluation result are recorded through Progress Tracking
+    and Reporting. The recorded attempt remains associated
+    with the mission version used.
+
+    \item \textbf{Remedial recommendation:}
+    Remedial Activity Management checks whether the configured
+    conditions for recommending a remedial activity have been
+    satisfied. If they have, the appropriate activity is
+    recommended to the learner.
+
+    \item \textbf{Reward allocation:}
+    Gamification and Rewards applies the predefined reward rules
+    to the evaluated attempt. It checks repeated-attempt limits
+    and prevents duplicate reward allocation.
+
+    \item \textbf{Updated learning information:}
+    Progress Tracking and Reporting maintains the learner's
+    updated progress and history. Learning Path Management
+    determines whether the required educational criteria for
+    completing or unlocking a learning stage have been satisfied.
+
+    \item \textbf{Presentation:}
+    The Controller Layer returns the relevant results to the
+    unified interface. The learner can view the evaluation
+    feedback, progress information, available next activities,
+    and earned rewards.
+
+\end{enumerate}
+
+The educational achievement result and the accumulated game score
+are maintained as distinct concepts. Reward points alone cannot
+satisfy an educational prerequisite.
+
+% ==================================================
+\section{Package Diagram}
+% ==================================================
+
+The following UML-style package diagram represents the logical
+organization of the architecture and the dependencies between
+its packages.
+
+The GUI package depends on the communication and controller
+responsibilities. The Controller package coordinates the business
+subsystems. The business subsystems depend on the Database package
+for persistent data access. The Network package represents the
+communication responsibility between the user interface and
+application services.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    package/.style={
+        draw,
+        rounded corners,
+        minimum width=3.4cm,
+        minimum height=1.0cm,
+        align=center,
+        font=\small
+    },
+    business/.style={
+        draw,
+        rounded corners,
+        minimum width=4.2cm,
+        minimum height=1.0cm,
+        align=center,
+        font=\small
+    },
+    dependency/.style={
+        -{Stealth[length=2.5mm]},
+        thick,
+        dashed
+    },
+    node distance=1.4cm and 1.8cm
+]
+
+% Main packages
+\node[package] (gui) {GUI\\Unified Role-Based Interface};
+
+\node[package, below=of gui] (network) {Network\\Communication};
+
+\node[package, below=of network] (controller) {Controller\\Request Coordination and Access Control};
+
+\node[business, below left=1.6cm and 2.8cm of controller] (content) {Learning Content Management};
+
+\node[business, below=of content] (mission) {Mission Management};
+
+\node[business, below=of mission] (path) {Learning Path Management};
+
+\node[business, right=2.2cm of content] (evaluation) {Mission Evaluation and Feedback};
+
+\node[business, below=of evaluation] (remedial) {Remedial Activity Management};
+
+\node[business, below=of remedial] (rewards) {Gamification and Rewards};
+
+\node[business, below=of path] (progress) {Progress Tracking and Reporting};
+
+\node[package, below=1.5cm of progress, xshift=2.1cm] (database) {Database\\Persistence and Retrieval};
+
+% GUI and application flow
+\draw[dependency] (gui) -- node[right, font=\scriptsize] {uses} (network);
+\draw[dependency] (network) -- node[right, font=\scriptsize] {communicates with} (controller);
+
+% Controller to business subsystems
+\draw[dependency] (controller.south) -- ++(0,-0.5) -| (content.north);
+\draw[dependency] (controller.south) -- ++(0,-0.5) -| (evaluation.north);
+
+% Business subsystem dependencies
+\draw[dependency] (content) -- (mission);
+\draw[dependency] (mission) -- (path);
+\draw[dependency] (mission.east) -- (evaluation.west);
+\draw[dependency] (evaluation) -- (remedial);
+\draw[dependency] (evaluation) -- (rewards);
+\draw[dependency] (path.south) -- (progress.north);
+\draw[dependency] (rewards.west) -- (progress.east);
+\draw[dependency] (remedial.west) -- (progress.east);
+
+% Database dependencies
+\draw[dependency] (progress.south) -- (database.north);
+\draw[dependency] (mission.east) -- ++(1.0,0) |- (database.west);
+\draw[dependency] (content.east) -- ++(0.7,0) |- (database.west);
+\draw[dependency] (evaluation.east) -- ++(1.0,0) |- (database.north);
+
+\end{tikzpicture}
+\caption{Proposed logical package organization and dependencies}
+\end{figure}
+
+\textbf{Diagram interpretation:}
+
+\begin{itemize}
+    \item The GUI package represents one interface with role-based
+    access to learner, teacher, and administrator functionality.
+
+    \item The Network package represents communication between
+    the browser interface and application services.
+
+    \item The Controller package coordinates requests and
+    applies authentication and authorization checks.
+
+    \item The business packages contain the functional
+    responsibilities identified in the SRS.
+
+    \item The Database package provides persistent data access
+    for the business functionality.
+
+    \item The dashed dependency arrows represent logical
+    dependencies and do not prescribe a physical deployment
+    arrangement.
+\end{itemize}
+
+% ==================================================
+\section{Architectural Decisions and Assumptions}
+% ==================================================
+
+The following decisions and assumptions are used in this step:
+
+\begin{enumerate}[label=\arabic*.]
+
+    \item The eight functional areas in the SRS are retained
+    as separate logical business responsibilities.
+
+    \item The system provides one unified interface. Available
+    operations and information are restricted according to
+    the authenticated user's role.
+
+    \item Authentication and authorization are coordinated
+    by the Controller Layer and supported by User and Role
+    Management.
+
+    \item The Database Layer provides persistence for all
+    business subsystems. It is not treated as an additional
+    business functional area.
+
+    \item Mission evaluation uses predefined answers,
+    acceptable configurations, and explicit success criteria.
+    AI-based evaluation of unrestricted free-form answers
+    is not assumed.
+
+    \item Mission scenarios and simulated configurations
+    do not manipulate real social media accounts or actual
+    device settings.
+
+    \item Educational achievement and gamification rewards
+    remain separate. Accumulated points cannot replace
+    required educational prerequisites.
+
+    \item The architecture is a logical design. No specific
+    programming language, database management system,
+    framework, server arrangement, or deployment topology
+    is selected at this stage.
+
+\end{enumerate}
+
+% ==================================================
+\section{Source Basis}
+% ==================================================
+
+This step is based on the following project materials:
+
+\begin{itemize}
+    \item Software Requirements Specification,
+    Section 3.2: Functional Requirements, including FR-01
+    through FR-58.
+
+    \item Software Requirements Specification,
+    Sections 2.1 and 2.2: Product perspective and product
+    functions.
+
+    \item Phase 1 Project Guide, Section 4:
+    Step 4 -- Specify Subsystem Functions and Interfaces.
+
+    \item Chapter 6, Section 6.3.5:
+    Specify Subsystem Functions and Interfaces.
+
+    \item Chapter 6, Section 6.4 and Figure 6-11:
+    Architectural Style and Package Diagram.
+\end{itemize}
+
+\end{document}
