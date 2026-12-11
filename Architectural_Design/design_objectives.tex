@@ -1,0 +1,85 @@
+
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+
+\title{Software Architecture Design\\
+Determine Design Objectives}
+\author{Digital Literacy Learning System}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Determine Design Objectives}
+
+The architectural design of the Digital Literacy Learning System
+is guided by several objectives derived from its functional
+requirements, quality attributes, and system constraints.
+These objectives establish the criteria for selecting an
+appropriate architectural style and organizing the system
+into subsystems.
+
+The primary architectural design objectives are:
+
+\begin{longtable}{
+    >{\raggedright\arraybackslash}p{0.12\textwidth}
+    >{\raggedright\arraybackslash}p{0.27\textwidth}
+    >{\raggedright\arraybackslash}p{0.53\textwidth}
+}
+\toprule
+\textbf{ID} & \textbf{Design Objective} & \textbf{Description} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{ID} & \textbf{Design Objective} & \textbf{Description} \\
+\midrule
+\endhead
+
+AO-01 & Security and Access Control &
+Protect user accounts, private learner records, and restricted
+functionality through appropriate authentication and
+authorization mechanisms. \\
+
+AO-02 & Data Consistency and Integrity &
+Maintain consistent records of mission attempts, evaluation
+results, learner progress, and rewards. \\
+
+AO-03 & Maintainability and Extensibility &
+Support independent modification of learning content, mission
+definitions, evaluation criteria, and remedial rules while
+minimizing the impact on unrelated system functionality. \\
+
+AO-04 & Performance and Responsiveness &
+Ensure that ordinary page requests and mission evaluations
+satisfy the response-time requirements defined in the SRS. \\
+
+AO-05 & Usability &
+Provide clear and understandable interfaces for learners,
+teachers, and system administrators. \\
+
+AO-06 & Availability and Reliability &
+Maintain access to the system during intended learning periods
+and handle temporary service interruptions appropriately. \\
+
+\bottomrule
+\end{longtable}
+
+In addition to these objectives, the architecture must preserve
+the separation between educational achievement and gamification
+rewards. It must also support historical mission version
+preservation so that previously recorded learner attempts
+remain interpretable after content modifications.
+
+These objectives will guide subsequent architectural decisions,
+particularly the selection of an architectural style and the
+allocation of responsibilities to system subsystems.
+
+\end{document}
