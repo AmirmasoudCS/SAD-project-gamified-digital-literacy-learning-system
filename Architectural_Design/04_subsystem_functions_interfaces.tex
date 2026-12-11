@@ -549,101 +549,130 @@ for the business subsystems.
 
 \subsection{Dependencies Among Business Packages}
 
-Figure~\ref{fig:business-dependencies} presents the principal
-dependencies among the eight business packages.
-
-The packages are arranged to keep the dependency arrows short and
-separate. The User and Role Management package is shown independently
-because its authentication and authorization services are coordinated
-through the Controller Layer.
+Figure~\ref{fig:business-package-dependencies} illustrates the main
+dependencies among the eight business packages. The arrows indicate
+the direction of dependency: the package at the arrow's tail uses
+functionality or information provided by the package at its head.
 
 \begin{figure}[H]
 \centering
-
 \begin{tikzpicture}[
-    pkg/.style={
+    package/.style={
         draw,
-        rounded corners=3pt,
-        minimum width=3.25cm,
-        minimum height=0.85cm,
+        rectangle,
+        rounded corners=2pt,
         align=center,
-        font=\scriptsize,
-        fill=gray!7
+        text width=3.0cm,
+        minimum height=0.85cm,
+        font=\small,
+        fill=gray!8,
+        inner sep=5pt
     },
-    dep/.style={
-        -{Stealth[length=2mm]},
+    dependency/.style={
+        ->,
+        >=stealth,
         thick
+    },
+    optional/.style={
+        ->,
+        >=stealth,
+        thick,
+        dashed
     }
 ]
 
+% --------------------------------------------------
 % Top row
-\node[pkg] (content) at (-5.0,3.8)
+% --------------------------------------------------
+\node[package] (content) at (-5.4, 3.2)
     {Learning Content\\Management};
 
-\node[pkg] (mission) at (0,3.8)
+\node[package] (mission) at (-1.8, 3.2)
     {Mission\\Management};
 
-\node[pkg] (path) at (5.0,3.8)
+\node[package] (path) at (1.8, 3.2)
     {Learning Path\\Management};
 
-\node[pkg] (user) at (10.0,3.8)
+\node[package] (user) at (5.4, 3.2)
     {User and Role\\Management};
 
+% --------------------------------------------------
 % Middle row
-\node[pkg] (remedial) at (-5.0,1.2)
+% --------------------------------------------------
+\node[package] (remedial) at (-3.6, 0.8)
     {Remedial Activity\\Management};
 
-\node[pkg] (evaluation) at (0,1.2)
+\node[package] (evaluation) at (0, 0.8)
     {Mission Evaluation\\and Feedback};
 
-\node[pkg] (gamification) at (5.0,1.2)
+\node[package] (gamification) at (3.6, 0.8)
     {Gamification\\and Rewards};
 
+% --------------------------------------------------
 % Bottom row
-\node[pkg] (progress) at (0,-1.4)
+% --------------------------------------------------
+\node[package] (progress) at (0, -1.6)
     {Progress Tracking\\and Reporting};
 
-% Mission uses learning content
-\draw[dep] (mission.west) -- (content.east);
+% --------------------------------------------------
+% Dependencies
+% --------------------------------------------------
 
-% Learning path uses mission information
-\draw[dep] (path.west) -- (mission.east);
+% Mission Management uses learning content.
+\draw[dependency]
+    (mission.west) -- (content.east);
 
-% Evaluation uses mission definitions and criteria
-\draw[dep] (evaluation.north) -- (mission.south);
+% Learning Path Management uses mission information.
+\draw[dependency]
+    (path.west) -- (mission.east);
 
-% Remedial rules use evaluation and error information
-\draw[dep] (remedial.east) -- (evaluation.west);
+% Mission Evaluation uses mission definitions and criteria.
+\draw[dependency]
+    (evaluation.north) -- (mission.south);
 
-% Rewards use evaluated outcomes
-\draw[dep] (gamification.west) -- (evaluation.east);
+% Remedial activities use evaluation results.
+\draw[dependency]
+    (remedial.east) -- (evaluation.west);
 
-% Progress records evaluation outcomes
-\draw[dep] (progress.north) -- (evaluation.south);
+% Gamification uses evaluated mission results.
+\draw[dependency]
+    (gamification.west) -- (evaluation.east);
 
-% Progress records reward information.
-% The route is placed to the right of the packages.
-\draw[dep]
-    (progress.east)
-    -- ++(1.0,0)
+% Progress Tracking receives evaluation results.
+\draw[dependency]
+    (progress.north) -- (evaluation.south);
+
+% Progress Tracking uses reward allocation information.
+\draw[dependency]
+    (progress.east) -- ++(1.0,0)
     |- (gamification.south);
 
-\end{tikzpicture}
+% --------------------------------------------------
+% Explanatory note
+% --------------------------------------------------
+\node[
+    draw=none,
+    align=left,
+    text width=5.5cm,
+    font=\footnotesize,
+    anchor=north west
+] at (4.0,-1.25) {
+    \textit{Note:} User and Role Management is shown separately.
+    Authentication and authorization are coordinated through
+    the Controller Layer rather than through direct dependencies
+    between business packages.
+};
 
-\caption{Principal dependencies among business packages}
-\label{fig:business-dependencies}
+\end{tikzpicture}
+\caption{Dependencies among the business packages}
+\label{fig:business-package-dependencies}
 \end{figure}
 
-The Controller Layer coordinates the interactions represented above.
-The diagram does not require every subsystem to call every other
-subsystem directly. For example, the Controller Layer may coordinate
-an operation involving Mission Evaluation, Gamification, and Progress
-Tracking without making those packages mutually dependent.
-
-All eight business packages use the Database Layer for the persistence
-of their respective information. The Database Layer is not treated as
-an additional business package.
-
+The diagram shows the main functional dependencies within the
+Business Objects Layer. User and Role Management is kept separate
+because access control is coordinated through the Controller Layer.
+The diagram does not imply that every package must communicate
+directly with every other package.
 % --------------------------------------------------
 \section{Role-Based Access and Responsibilities}
 % --------------------------------------------------
