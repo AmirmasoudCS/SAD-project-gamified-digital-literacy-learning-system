@@ -1,0 +1,47 @@
+
+\subsection{Determine System or Subsystem Types}
+
+The Digital Literacy Learning System is primarily classified as an
+interactive system. Its main functionality is based on interactions
+between users and the system, in which learners, teachers, and
+administrators initiate requests and receive corresponding responses.
+These interactions include accessing learning materials, completing
+missions, managing educational content, and reviewing learning
+progress.
+
+However, the system also contains subsystems with different
+behavioral characteristics:
+
+\begin{itemize}
+    \item \textbf{Interactive Subsystems:}
+    User and Role Management, Learning Content Management,
+    Mission Management, Learning Path Management, Remedial
+    Activity Management, Gamification and Rewards, and
+    Progress Tracking and Reporting primarily follow
+    request-response interactions initiated by users.
+
+    \item \textbf{Mission Evaluation and Feedback:}
+    This subsystem operates within an interactive workflow.
+    However, its internal evaluation process has transformational
+    characteristics because it processes submitted answers or
+    simulated configurations using predefined rules and produces
+    evaluation results and feedback.
+
+    \item \textbf{Object-Persistence Subsystem:}
+    The system requires persistent storage and retrieval of
+    user accounts, learning content, mission definitions,
+    mission attempts, learner progress, and reward records.
+    Therefore, data persistence is treated as a distinct
+    object-persistence responsibility.
+\end{itemize}
+
+The system is not primarily event-driven because its main
+operations are initiated through user interactions rather than
+unpredictable external events. Furthermore, although the system
+provides browser-based interfaces that communicate with application
+services, its exact deployment topology has not yet been specified.
+
+This classification reflects the system's actual responsibilities
+and behavior. It also provides a basis for selecting an architectural
+style that supports interactive operations, rule-based processing,
+and persistent data management.
