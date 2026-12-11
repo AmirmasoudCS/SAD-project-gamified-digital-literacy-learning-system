@@ -4,7 +4,7 @@
 % --------------------------------------------------
 % Packages
 % --------------------------------------------------
-\usepackage[margin=2cm]{geometry}
+\usepackage[margin=1.8cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{array}
@@ -15,12 +15,15 @@
 \usepackage{enumitem}
 \usepackage{hyperref}
 
-\renewcommand{\arraystretch}{1.5}
+\renewcommand{\arraystretch}{1.45}
 \setlength{\LTpre}{8pt}
 \setlength{\LTpost}{8pt}
+\setlength{\tabcolsep}{4pt}
 
 \newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
 \newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\setlist[itemize]{leftmargin=1.5em, itemsep=3pt}
 
 % --------------------------------------------------
 % Document
@@ -29,25 +32,40 @@
 
 \section{Review of the Architectural Design}
 
+This section reviews the proposed N-Tier architecture to
+determine whether it satisfies the architectural design
+objectives, supports the requirements specified in the
+Software Requirements Specification (SRS), and follows
+the software design principles introduced in Chapter 6.
+
+The review is based on the five-layer architecture and
+the eight business packages defined in the previous
+steps. No additional architectural layers or business
+packages are introduced as a result of this review.
+
+% --------------------------------------------------
+% 5.1 Design Objectives
+% --------------------------------------------------
+
 \subsection{Review Against Architectural Design Objectives}
 
-The proposed architecture is reviewed against the six
+The proposed architecture is evaluated against the six
 architectural design objectives established in Step 1.
-The purpose of this review is to determine whether the
-selected N-Tier architecture and its subsystems provide
-appropriate structural support for these objectives.
+The review considers the structural support provided
+by the architecture and identifies any remaining
+considerations.
 
 \begin{longtable}{
-    P{2.8cm}
+    P{2.6cm}
     P{4.0cm}
-    P{4.0cm}
+    P{4.2cm}
     P{3.5cm}
 }
 \toprule
 \textbf{Design Objective} &
 \textbf{Architectural Evidence} &
 \textbf{Review Result} &
-\textbf{Required Correction} \\
+\textbf{Remaining Considerations} \\
 \midrule
 \endfirsthead
 
@@ -55,86 +73,122 @@ appropriate structural support for these objectives.
 \textbf{Design Objective} &
 \textbf{Architectural Evidence} &
 \textbf{Review Result} &
-\textbf{Required Correction} \\
+\textbf{Remaining Considerations} \\
 \midrule
 \endhead
 
 AO-01: Security and Access Control
 &
-Role-based access through the Controller Layer and
-Business Objects Layer.
+The Controller Layer coordinates authentication,
+role verification, and authorization. The Business
+Objects Layer enforces business-level permissions
+where necessary.
 &
-Pending final review.
+The architecture provides a clear separation between
+request-level access control and business-level
+permission enforcement.
 &
-Pending team decision.
+Authorization rules must be consistently enforced
+for protected operations and learner data.
 \\
+\midrule
 
 AO-02: Data Consistency and Integrity
 &
-Centralized persistence through the Database Layer;
-preservation of mission attempts, results, rewards,
-and historical mission versions.
+The Database Layer centralizes persistence. Mission
+attempts, evaluation results, reward allocation events,
+and historical mission versions are maintained.
 &
-Pending final review.
+The architecture provides a centralized data
+management responsibility and supports the
+preservation of important learning records.
 &
-Pending team decision.
+Data integrity constraints, transaction handling,
+and historical version preservation must be defined
+during detailed design and implementation.
 \\
+\midrule
 
 AO-03: Maintainability and Extensibility
 &
-Separation into five architectural layers and eight
-business packages with distinct responsibilities.
+The five architectural layers and eight business
+packages separate presentation, control, business
+processing, and persistence responsibilities.
 &
-Pending final review.
+The architecture supports localized changes and
+reduces the need to modify unrelated parts of the
+system when a functional area changes.
 &
-Pending team decision.
+New functionality should be introduced through
+the responsible package and its defined interfaces.
 \\
+\midrule
 
 AO-04: Performance and Responsiveness
 &
-Separation of presentation, control, business processing,
-and data persistence responsibilities.
+The separation of GUI, Controller, Business Objects,
+Database, and Network Communication responsibilities
+provides a structured basis for processing requests.
 &
-Pending final review.
+The architecture supports the organization of
+operations needed to address the performance
+requirements.
 &
-Pending team decision.
+The SRS response-time and concurrency targets
+must be validated through implementation-level
+performance testing.
 \\
+\midrule
 
 AO-05: Usability
 &
-A unified graphical interface with role-based
-dashboards and operations.
+A unified graphical interface provides role-based
+dashboards and operations for learners, teachers,
+and administrators.
 &
-Pending final review.
+The architecture supports a consistent interface
+while allowing different operations according to
+user roles.
 &
-Pending team decision.
+Usability should be evaluated through interface
+prototypes or user testing.
 \\
+\midrule
 
 AO-06: Availability and Reliability
 &
-Layer separation and centralized data persistence.
+The layered structure and centralized Database Layer
+provide a clear basis for organizing data persistence
+and recovery responsibilities.
 &
-Pending final review.
+The architecture does not prevent the introduction
+of backup, recovery, and data restoration mechanisms.
 &
-Pending team decision.
+Backup frequency, recovery procedures, and
+availability mechanisms must be specified during
+deployment and implementation planning.
 \\
 
 \bottomrule
 \end{longtable}
 
+% --------------------------------------------------
+% 5.2 Design Principles
+% --------------------------------------------------
+
 \subsection{Review Against Software Design Principles}
 
-The architecture is evaluated according to the six software
+The architecture is reviewed against the six software
 design principles introduced in Chapter 6. The review
-considers where each principle is reflected in the proposed
-architecture, the evidence supporting its application,
-and any correction that may be necessary.
+identifies where each principle is applied, the
+architectural evidence supporting its application,
+and any clarification or correction needed.
 
 \begin{longtable}{
-    P{2.5cm}
-    P{3.5cm}
+    P{2.4cm}
+    P{3.2cm}
     P{5.0cm}
-    P{3.3cm}
+    P{3.7cm}
 }
 \toprule
 \textbf{Design Principle} &
@@ -154,85 +208,115 @@ and any correction that may be necessary.
 
 Design for Change
 &
-N-Tier architecture and separate business packages.
+N-Tier architecture and the eight business packages.
 &
-The separation of learning content, mission management,
-evaluation, and rewards allows changes to be localized
-within the responsible packages.
+Learning content, mission definitions, evaluation
+criteria, remedial recommendation triggers, and
+reward rules are handled within their responsible
+functional areas. Configurable rules allow changes
+without requiring unnecessary modifications to
+the overall architecture.
 &
-Pending team decision.
+Rule configuration should be separated from
+the core processing logic and managed through
+appropriate package interfaces.
 \\
+\midrule
 
 Separation of Concerns
 &
-The five architectural layers.
+The five architectural layers and eight business
+packages.
 &
-The GUI, Controller, Business Objects, Database, and
-Network Communication Layers have distinct
-responsibilities.
+The GUI, Controller, Business Objects, Database,
+and Network Communication Layers have distinct
+responsibilities. Business packages are also divided
+according to their functional responsibilities.
 &
-Pending team decision.
+The boundaries between request handling,
+business processing, and persistence must remain
+clear in the detailed design.
 \\
+\midrule
 
 Information Hiding
 &
 Business packages and Database Layer.
 &
-Packages encapsulate their internal processing, while
-the Database Layer hides storage implementation
-details from upper layers.
+Each business package encapsulates its internal
+processing. The Database Layer hides storage
+implementation details from the upper layers.
 &
-Pending team decision.
+Packages should expose defined interfaces rather
+than allowing other packages to access their
+internal implementation directly.
 \\
+\midrule
 
 High Cohesion
 &
 The eight business packages.
 &
-Each package focuses on a specific functional
-responsibility, such as Mission Evaluation and Feedback
-or Gamification and Rewards.
+Each package focuses on a related set of
+responsibilities. For example, Mission Evaluation
+and Feedback handles evaluation-related operations,
+while Gamification and Rewards handles reward
+allocation.
 &
-Pending team decision.
+No structural correction is required. Each package
+should retain its assigned functional scope.
 \\
+\midrule
 
 Low Coupling
 &
-Package dependencies and layer organization.
+Package dependency diagram and architectural
+layer organization.
 &
-Dependencies are limited to necessary functional
-interactions between packages and architectural layers.
+Packages communicate through necessary functional
+dependencies and defined interfaces. The design
+avoids unnecessary direct dependencies between
+unrelated business packages.
 &
-Pending team decision.
+Dependency directions should be preserved and
+unnecessary cross-package dependencies avoided.
 \\
+\midrule
 
 Keep It Simple and Stupid (KISS)
 &
 The overall five-layer architecture and eight
 business packages.
 &
-The architecture uses an established architectural
-style without introducing unnecessary layers or
-additional subsystems.
+The design uses an established N-Tier architectural
+style and avoids introducing unnecessary layers,
+packages, or specialized subsystems.
 &
-Pending team decision.
+No additional architectural components should
+be introduced unless justified by an identified
+requirement.
 \\
 
 \bottomrule
 \end{longtable}
 
+% --------------------------------------------------
+% 5.3 Requirements Coverage
+% --------------------------------------------------
+
 \subsection{Review of Requirements and Architectural Coverage}
 
-The proposed architecture must also be checked against
-the functional and non-functional requirements of the SRS.
-The following review summarizes the main areas that
-require confirmation.
+The proposed architecture is also reviewed against
+the main functional and non-functional requirement
+areas of the SRS. The following table summarizes
+how the architecture provides responsibility for
+these requirements.
 
 \begin{longtable}{
-    P{3.2cm}
-    P{4.2cm}
+    P{3.0cm}
     P{4.0cm}
-    P{2.9cm}
+    P{4.6cm}
+    P{2.8cm}
 }
 \toprule
 \textbf{Requirement Area} &
@@ -254,94 +338,210 @@ User and Role Management
 &
 Controller Layer and User and Role Management package.
 &
-Authentication, authorization, and role-based access.
+Authentication, role verification, authorization,
+and role-based access to system operations.
 &
-Pending.
+Covered
 \\
+\midrule
 
 Learning Content and Mission Management
 &
 Learning Content Management and Mission Management
 packages.
 &
-Content creation, mission configuration, and publication.
+Content creation, editing, publication, and
+mission configuration.
 &
-Pending.
+Covered
 \\
+\midrule
 
 Learning Path Management
 &
 Learning Path Management package.
 &
-Prerequisites, stage availability, and educational
-achievement conditions.
+Prerequisites, stage availability, completion
+conditions, and educational achievement.
 &
-Pending.
+Covered
 \\
+\midrule
 
 Mission Evaluation and Feedback
 &
 Mission Evaluation and Feedback package.
 &
 Predefined evaluation criteria, feedback, hints,
-attempts, and result recording.
+attempt limits, and result recording.
 &
-Pending.
+Covered
 \\
+\midrule
 
 Remedial Activities
 &
 Remedial Activity Management package.
 &
-Rule-based recommendations, repeated errors, and
-return to the learning path.
+Rule-based recommendations, repeated errors,
+remedial activities, and return to the learning path.
 &
-Pending.
+Covered
 \\
+\midrule
 
 Gamification and Progress Tracking
 &
-Gamification and Rewards and Progress Tracking and
-Reporting packages.
+Gamification and Rewards and Progress Tracking
+and Reporting packages.
 &
-Reward allocation, historical records, progress
-tracking, and reporting.
+Reward allocation, duplicate reward prevention,
+attempt history, learner progress, and reporting.
 &
-Pending.
+Covered
 \\
+\midrule
 
-Performance and Reliability
+Performance and Responsiveness
 &
-Architectural layers and Database Layer.
+Architectural layers and their interaction.
 &
-Response-time targets, concurrent learners, data
-preservation, and recovery considerations.
+Response-time targets, concurrent learners,
+mission evaluation time, and dashboard/report
+loading requirements.
 &
-Pending.
+Requires testing
 \\
+\midrule
 
 Security and Access Restrictions
 &
-Controller Layer and relevant Business Objects packages.
+Controller Layer and relevant Business Objects
+packages.
 &
-Protection of learner data and restriction of reports
-according to authorized roles.
+Protection of learner information and restriction
+of reports and operations according to authorized
+roles.
 &
-Pending.
+Covered
+\\
+\midrule
+
+Availability and Reliability
+&
+Database Layer and overall system architecture.
+&
+Data persistence, backup, recovery, and restoration
+considerations.
+&
+Requires detailed design
 \\
 
 \bottomrule
 \end{longtable}
 
-\subsection{Overall Architectural Review}
+The coverage assessment indicates that the architecture
+assigns responsibility for all major functional areas
+identified in the SRS. Performance targets require
+implementation-level testing, while availability and
+recovery mechanisms require further operational
+specification.
 
-The architectural review evaluates whether the proposed
-N-Tier architecture satisfies the identified design
-objectives, supports the requirements specified in the
-SRS, and follows the six software design principles.
+% --------------------------------------------------
+% 5.4 Architectural Clarifications
+% --------------------------------------------------
 
-The final assessment and any necessary architectural
-corrections will be documented after the review results
-and design decisions have been confirmed by the team.
+\subsection{Architectural Clarifications and Decisions}
+
+Based on the review, the following decisions are
+retained to improve the clarity and consistency of
+the architectural design without changing its
+overall structure.
+
+\begin{enumerate}[label=\arabic*.]
+
+    \item \textbf{Security and Authorization:}
+    The Controller Layer handles authentication,
+    role verification, and authorization of incoming
+    requests. The Business Objects Layer also enforces
+    business-level permissions where necessary,
+    particularly for operations involving protected
+    learner information and reports.
+
+    \item \textbf{Package Interfaces:}
+    Business packages communicate through defined
+    interfaces. A package does not expose its internal
+    implementation to other packages.
+
+    \item \textbf{Configurable Business Rules:}
+    Mission evaluation criteria, remedial
+    recommendation triggers, and reward rules are
+    configurable within their respective functional
+    responsibilities. Their configuration is kept
+    separate from the core processing logic.
+
+    \item \textbf{Database Responsibility:}
+    The Database Layer is responsible for persistence
+    and data access. Business packages do not directly
+    depend on the underlying storage technology.
+
+    \item \textbf{Availability and Recovery:}
+    Backup, recovery, and data restoration are
+    recognized as necessary operational considerations.
+    These responsibilities do not require an additional
+    architectural layer.
+
+    \item \textbf{Performance Validation:}
+    The performance targets defined in the SRS are
+    retained as system constraints. Their satisfaction
+    must be verified through implementation-level
+    performance and load testing.
+
+    \item \textbf{Package Dependencies:}
+    Only necessary functional dependencies are
+    maintained between business packages. The
+    dependency directions shown in the package
+    diagram are preserved.
+
+    \item \textbf{Architectural Structure:}
+    The five architectural layers and eight business
+    packages are retained. No additional layers or
+    business packages are introduced as a result
+    of this review.
+
+\end{enumerate}
+
+% --------------------------------------------------
+% 5.5 Conclusion
+% --------------------------------------------------
+
+\subsection{Overall Architectural Review Conclusion}
+
+The review indicates that the proposed N-Tier
+architecture provides an appropriate structure for
+the Digital Literacy Learning System. Its five
+architectural layers separate presentation, request
+handling, business processing, data persistence,
+and network communication responsibilities.
+The eight business packages organize the system's
+functional responsibilities and support the
+separation of concerns, high cohesion, and low coupling.
+
+The review also confirms that the architecture
+provides structural support for the six architectural
+design objectives and addresses the major functional
+requirement areas identified in the SRS.
+
+The review identified several considerations for
+detailed design and implementation, including
+consistent authorization enforcement, configurable
+business rules, data integrity, backup and recovery,
+and performance validation.
+
+No structural changes to the proposed architecture
+were considered necessary. Therefore, the five-layer
+N-Tier architecture and its eight business packages
+are retained as the final architectural design
+for the project.
 
 \end{document}
