@@ -5,63 +5,109 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+\usepackage{hyperref}
 
-\title{Software Architecture Design\\
-Determine System or Subsystem Types}
+\title{Software Architecture Design\\\large Determine System or Subsystem Types}
 \author{Digital Literacy Learning System}
 \date{}
 
 \begin{document}
-
 \maketitle
 
 \section{Determine System or Subsystem Types}
 
-The Digital Literacy Learning System is primarily classified as an
-interactive system. Its main functionality is based on interactions
-between users and the system, in which learners, teachers, and
-administrators initiate requests and receive corresponding responses.
-These interactions include accessing learning materials, completing
-missions, managing educational content, and reviewing learning
-progress.
+The Digital Literacy Learning System is not limited to a single behavioral type. As described in Chapter 6, a system may contain subsystems with different characteristics, and the type should be determined according to the behavior of each part. Based on the system requirements, the platform is predominantly an \textbf{interactive system}. It also contains \textbf{transformational processing} and requires an \textbf{object-persistence subsystem}. The SRS does not identify a subsystem whose primary behavior is event-driven.
 
-However, the system also contains subsystems with different
-behavioral characteristics:
+\subsection{Four Common Types of Systems}
 
+Chapter 6 identifies four common types of systems. Their relevant characteristics are summarized below.
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Interactive systems:} These systems follow a relatively fixed sequence of actor requests and system responses. The actor initiates the interaction, and the system processes and responds to each request. The actor and system therefore have a client--server relationship during a use case.
+
+    \item \textbf{Event-driven systems:} These systems receive events from and may control external entities. Incoming events do not necessarily follow a fixed sequence; they may arrive unpredictably. The system's response can depend on its current state, and timing constraints may be important.
+
+    \item \textbf{Transformational systems:} These systems consist of information-processing activities that transform input into output. Processing may involve sequencing and conditional branching, and typically involves little or no actor interaction while the transformation is being performed.
+
+    \item \textbf{Object-persistence systems (database subsystems):} These subsystems provide storage, retrieval, and updating of objects or data for other subsystems. They hide storage implementation details and focus on persistence rather than performing the system's main business processing.
+\end{enumerate}
+
+\subsection{Classification of the Digital Literacy Learning System}
+
+\subsubsection{Overall System Type}
+
+The overall platform is classified primarily as an \textbf{interactive system}. Learners, teachers, and system administrators initiate the main use cases through the web interface. For example, learners request learning materials, submit mission responses, request hints, and view progress; teachers manage learning units and missions and review reports; administrators manage users and roles. These operations generally follow an actor-initiated request-and-response sequence.
+
+This classification is consistent with the SRS description of browser-based user interfaces and communication between the user interface and application services. It does not imply a particular deployment topology or technology stack.
+
+\subsubsection{Classification of the Main Functional Areas}
+
+The SRS identifies eight major functional areas. The following table classifies their dominant behavior. Where a functional area contains more than one kind of behavior, the table distinguishes its user-facing interaction from its internal processing.
+
+\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.22\textwidth} >{\RaggedRight\arraybackslash}p{0.20\textwidth} >{\RaggedRight\arraybackslash}p{0.49\textwidth}}
+\toprule
+\textbf{Functional area} & \textbf{System type} & \textbf{Reason for classification} \\
+\midrule
+\endhead
+
+User and Role Management & Interactive & Administrators manage accounts and roles through requests to the system. The system validates and responds to those requests. \\
+\addlinespace
+Learning Content Management & Interactive & Teachers create, edit, and manage learning units, while learners request and view the published content. These are actor-initiated operations with system responses. \\
+\addlinespace
+Mission Management & Interactive & Teachers create and configure missions and their activities, acceptable answers, success criteria, and feedback through the platform interface. \\
+\addlinespace
+Learning Path Management & Interactive, with rule-based processing & Learners request and view their learning paths. The system checks prerequisites and recorded history to determine which stages are available or locked. The main interaction is user-initiated, while prerequisite checking is internal conditional processing. \\
+\addlinespace
+Mission Evaluation and Feedback & Interactive and transformational & A learner submits an answer or simulated configuration through an interactive mission. The evaluation logic then transforms that submission into a result and corresponding feedback by applying predefined criteria. \\
+\addlinespace
+Remedial Activity Management & Interactive and transformational & Learners access recommended activities through the platform. Internally, the system processes recorded errors and predefined recommendation conditions to select an appropriate remedial activity. \\
+\addlinespace
+Gamification and Rewards & Interactive and transformational & Users view points, badges, and progression information. The system also applies explicit rules to determine whether points or badges should be awarded and whether a stage can be unlocked. \\
+\addlinespace
+Progress Tracking and Reporting & Interactive, supported by object persistence & Learners view their progress and teachers request reports. These are interactive operations, while the recording and retrieval of attempts, progress, and report data require persistent storage. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsubsection{Supporting Object-Persistence Subsystem}
+
+In addition to the eight functional areas, the architecture requires a supporting \textbf{object-persistence subsystem}. This is a logical architectural responsibility derived from the SRS data requirements, rather than a ninth major functional area explicitly listed in the SRS.
+
+It is responsible for storing, retrieving, and updating data used by the other functional areas, including:
 \begin{itemize}[leftmargin=*]
-
-    \item \textbf{Interactive Subsystems:}
-    User and Role Management, Learning Content Management,
-    Mission Management, Learning Path Management, Remedial
-    Activity Management, Gamification and Rewards, and
-    Progress Tracking and Reporting primarily follow
-    request-response interactions initiated by users.
-
-    \item \textbf{Mission Evaluation and Feedback:}
-    This subsystem operates within an interactive workflow.
-    However, its internal evaluation process has transformational
-    characteristics because it processes submitted answers or
-    simulated configurations using predefined rules and produces
-    evaluation results and feedback.
-
-    \item \textbf{Object-Persistence Subsystem:}
-    The system requires persistent storage and retrieval of
-    user accounts, learning content, mission definitions,
-    mission attempts, learner progress, and reward records.
-    Therefore, data persistence is treated as a distinct
-    object-persistence responsibility.
-
+    \item user accounts and role information;
+    \item learning units and mission definitions;
+    \item mission attempts, submitted responses, and evaluation results;
+    \item learning-path states and learner progress;
+    \item remedial activity records and recommendation-related data; and
+    \item points, badges, and reward records.
 \end{itemize}
 
-The system is not primarily event-driven because its main
-operations are initiated through user interactions rather than
-unpredictable external events. Furthermore, although the system
-provides browser-based interfaces that communicate with application
-services, its exact deployment topology has not yet been specified.
+This responsibility is classified as object-persistence because its main purpose is to manage stored data for the other subsystems. It should hide the underlying storage mechanism from the business functionality. The SRS permits an appropriate data-storage solution but does not mandate a particular database technology.
 
-This classification reflects the system's actual responsibilities
-and behavior. It also provides a basis for selecting an architectural
-style that supports interactive operations, rule-based processing,
-and persistent data management.
+\subsubsection{Event-Driven Behavior}
+
+No separate event-driven subsystem is identified in the current SRS. The platform's principal operations are initiated by learners, teachers, or administrators through the user interface. Mission submission, for example, is an explicit user action followed by evaluation; it is not described as an unpredictable external event arriving independently of an actor request.
+
+The SRS also excludes specialized hardware interfaces, real-time chat, live competition, and social-network integration. Therefore, the available requirements do not provide sufficient justification for classifying any major subsystem as event-driven. This conclusion is based on the current project scope and may be revisited if future requirements introduce asynchronous external event sources or time-critical event handling.
+
+\subsection{Conclusion}
+
+The Digital Literacy Learning System is best characterized as a \textbf{predominantly interactive system with embedded transformational behavior and a supporting object-persistence subsystem}. Most functional areas serve actor-initiated requests and responses. Mission evaluation, remedial recommendations, and reward calculations contain transformational processing because they apply predefined rules to input data and produce results. Persistent storage and retrieval support the functional areas across the platform. An event-driven subsystem is not warranted by the current SRS.
+
+This classification identifies system behavior rather than selecting an architectural style. The architectural style will be considered separately in the next step.
+
+\section*{Source Basis}
+\begin{itemize}[leftmargin=*]
+    \item \textit{Chapter 6: Architectural Design} lecture slides, slides covering the four common system types and their characteristics (printed pages 155--159).
+    \item \textit{Software Requirements Specification: Digital Literacy Learning System}, Sections 2.1 and 2.2, describing the product perspective, interfaces, operations, and eight major functional areas.
+    \item \textit{Phase 1 Guide for the LLM-Assisted Project Report}, Part 3, Step 2, requiring classification of system or subsystem types and justification for mixed behavior.
+\end{itemize}
 
 \end{document}
