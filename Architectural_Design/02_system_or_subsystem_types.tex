@@ -1,5 +1,21 @@
 
-\subsection{Determine System or Subsystem Types}
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+
+\title{Software Architecture Design\\
+Determine System or Subsystem Types}
+\author{Digital Literacy Learning System}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Determine System or Subsystem Types}
 
 The Digital Literacy Learning System is primarily classified as an
 interactive system. Its main functionality is based on interactions
@@ -12,7 +28,8 @@ progress.
 However, the system also contains subsystems with different
 behavioral characteristics:
 
-\begin{itemize}
+\begin{itemize}[leftmargin=*]
+
     \item \textbf{Interactive Subsystems:}
     User and Role Management, Learning Content Management,
     Mission Management, Learning Path Management, Remedial
@@ -33,6 +50,7 @@ behavioral characteristics:
     mission attempts, learner progress, and reward records.
     Therefore, data persistence is treated as a distinct
     object-persistence responsibility.
+
 \end{itemize}
 
 The system is not primarily event-driven because its main
@@ -45,3 +63,5 @@ This classification reflects the system's actual responsibilities
 and behavior. It also provides a basis for selecting an architectural
 style that supports interactive operations, rule-based processing,
 and persistent data management.
+
+\end{document}
