@@ -1,9 +1,17 @@
 \contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
-\contentsline {section}{\numberline {2}Architectural Decomposition}{2}{section.2}%
-\contentsline {section}{\numberline {3}Subsystem Responsibilities and Interfaces}{2}{section.3}%
-\contentsline {section}{\numberline {4}Allocation of Educational Domain Requirements}{5}{section.4}%
-\contentsline {section}{\numberline {5}Main Subsystem Interaction}{6}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Learner Completes and Submits a Mission}{6}{subsection.5.1}%
-\contentsline {section}{\numberline {6}Package Diagram}{7}{section.6}%
-\contentsline {section}{\numberline {7}Architectural Decisions and Assumptions}{8}{section.7}%
-\contentsline {section}{\numberline {8}Source Basis}{8}{section.8}%
+\contentsline {section}{\numberline {2}Architectural Layer Responsibilities}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Graphical User Interface Layer}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Controller Layer}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Business Objects Layer}{3}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Database Layer}{3}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Network Communication Layer}{4}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Business Subsystem Responsibilities and Interfaces}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Educational Domain Coverage}{6}{subsection.3.1}%
+\contentsline {section}{\numberline {4}Subsystem Interactions}{6}{section.4}%
+\contentsline {section}{\numberline {5}Main Process: Learner Completes and Submits a Mission}{7}{section.5}%
+\contentsline {section}{\numberline {6}Architectural Package Diagram}{8}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Layer and Package Organization}{8}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Business Package Dependencies}{9}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Role-Based Access and Responsibilities}{9}{section.7}%
+\contentsline {section}{\numberline {8}Design Decisions and Assumptions}{9}{section.8}%
+\contentsline {section}{\numberline {9}Source Basis}{10}{section.9}%
