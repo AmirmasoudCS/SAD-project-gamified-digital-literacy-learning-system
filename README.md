@@ -25,6 +25,10 @@ The project focuses on requirements engineering, domain modeling, and architectu
 
 ## Architectural Design
 
+<div>
+    <img src="assets/n_tier.png" width=100%>
+</div>
+
 The proposed architecture follows the **N-Tier Architectural Style**, organized into five layers:
 
 1. Graphical User Interface
