@@ -1,0 +1,384 @@
+@startuml
+!theme hacker
+title Domain Model Class Diagram - Gamified Digital Literacy Learning System
+
+' ==================================================
+' GENERAL DIAGRAM STYLE
+' ==================================================
+
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 65
+skinparam defaultTextAlignment left
+skinparam classAttributeIconSize 0
+
+skinparam class {
+    BackgroundColor #F8FAFC
+    BorderColor #475569
+    FontColor #1E293B
+    FontSize 12
+    AttributeFontSize 11
+    HeaderBackgroundColor #DBEAFE
+    HeaderFontColor #1E3A8A
+    BorderThickness 1
+    Padding 10
+}
+
+skinparam package {
+    BackgroundColor #F8FAFC
+    BorderColor #94A3B8
+    FontColor #1E3A8A
+    FontSize 14
+    BorderThickness 1
+    Padding 15
+}
+
+skinparam ArrowColor #475569
+skinparam ArrowFontColor #334155
+skinparam ArrowFontSize 10
+
+hide methods
+
+' ==================================================
+' 1. USER AND ROLE MANAGEMENT
+' ==================================================
+
+package "User and Role Management" {
+
+    class User {
+        userId: Integer
+        name: String
+        email: String
+        passwordHash: String
+        accountStatus: AccountStatus
+    }
+
+    class Role {
+        roleId: Integer
+        roleName: RoleType
+    }
+}
+
+' ==================================================
+' 2. LEARNING CONTENT
+' ==================================================
+
+package "Learning Content" {
+
+    class LearningTopic {
+        topicId: Integer
+        topicName: String
+        description: String
+    }
+
+    class LearningUnit {
+        learningUnitId: Integer
+        title: String
+        learningObjective: String
+        explanation: String
+        example: String
+        keyPoints: String
+    }
+
+    class LearningUnitProgress {
+        progressId: Integer
+        studyStatus: StudyStatus
+        lastViewedAt: DateTime
+    }
+}
+
+' ==================================================
+' 3. MISSION MANAGEMENT
+' ==================================================
+
+package "Mission Management" {
+
+    class Mission {
+        missionId: Integer
+        currentVersionId: Integer
+    }
+
+    class MissionVersion {
+        versionId: Integer
+        versionNumber: Integer
+        description: String
+        topicId: Integer
+        scenario: String
+        publicationDate: DateTime
+        versionStatus: VersionStatus
+    }
+
+    class MissionActivity {
+        activityId: Integer
+        activityType: ActivityType
+        questionText: String
+        answerOptions: List<String>
+        successCriterion: String
+        acceptableState: String
+    }
+
+    class Feedback {
+        feedbackId: Integer
+        feedbackText: String
+        feedbackCondition: String
+    }
+
+    class Hint {
+        hintId: Integer
+        hintText: String
+        hintOrder: Integer
+    }
+}
+
+' ==================================================
+' 4. LEARNING PATH MANAGEMENT
+' ==================================================
+
+package "Learning Path Management" {
+
+    class LearningPath {
+        learningPathId: Integer
+        title: String
+        description: String
+    }
+
+    class LearningStage {
+        stageId: Integer
+        title: String
+        description: String
+        stageOrder: Integer
+    }
+
+    class LearningProgress {
+        progressId: Integer
+        availabilityStatus: AvailabilityStatus
+        completionStatus: CompletionStatus
+    }
+}
+
+' ==================================================
+' 5. EVALUATION AND ATTEMPT HISTORY
+' ==================================================
+
+package "Evaluation and Attempt History" {
+
+    class MissionAttempt {
+        attemptId: Integer
+        attemptNumber: Integer
+        submittedAnswer: String
+        result: AttemptResult
+        submissionTime: DateTime
+        hintsUsed: Integer
+        score: Decimal
+    }
+
+    class ActivityResponse {
+        responseId: Integer
+        submittedAnswer: String
+        configuredState: String
+        result: AttemptResult
+        responseTime: DateTime
+    }
+}
+
+' ==================================================
+' 6. REMEDIAL LEARNING
+' ==================================================
+
+package "Remedial Learning" {
+
+    class RemedialActivity {
+        remedialActivityId: Integer
+        title: String
+        description: String
+        instructions: String
+    }
+
+    class RemedialRule {
+        ruleId: Integer
+        triggerCondition: String
+        returnPath: String
+        reevaluationCriterion: String
+    }
+
+    class ErrorCategory {
+        errorCategoryId: Integer
+        categoryName: String
+        description: String
+    }
+}
+
+' ==================================================
+' 7. SKILLS AND GAMIFICATION
+' ==================================================
+
+package "Skills and Gamification" {
+
+    class Skill {
+        skillId: Integer
+        name: String
+        description: String
+    }
+
+    class Badge {
+        badgeId: Integer
+        name: String
+        description: String
+        achievementCriteria: String
+    }
+
+    class RewardAllocation {
+        allocationId: Integer
+        allocationDate: DateTime
+        rewardType: RewardType
+        pointsAwarded: Decimal
+        allocationReason: String
+    }
+}
+
+' ==================================================
+' USER AND ROLE RELATIONSHIPS
+' ==================================================
+
+User "0..*" -- "0..*" Role : assigned roles
+
+' ==================================================
+' LEARNING CONTENT RELATIONSHIPS
+' ==================================================
+
+LearningTopic "1" -- "0..*" MissionVersion : categorizes
+
+LearningUnit "0..*" -- "1..*" Mission : related missions
+
+User "1" -- "0..*" LearningUnitProgress : has study records
+
+LearningUnit "1" -- "0..*" LearningUnitProgress : study history
+
+' ==================================================
+' MISSION MANAGEMENT RELATIONSHIPS
+' ==================================================
+
+Mission "0..1" --> "1" MissionVersion : current version
+
+MissionVersion "1" *-- "1..*" MissionActivity : contains
+
+MissionActivity "1" *-- "0..*" Hint : provides
+
+MissionActivity "1" -- "0..*" Feedback : defines
+
+' Mission prerequisites
+Mission "0..*" --> "0..*" Mission : prerequisites
+
+' ==================================================
+' LEARNING PATH RELATIONSHIPS
+' ==================================================
+
+LearningPath "1" *-- "1..*" LearningStage : stages
+
+LearningStage "0..*" --> "0..*" LearningStage : prerequisites
+
+LearningStage "0..*" -- "0..*" LearningUnit : includes
+
+LearningStage "0..*" -- "0..*" Mission : includes
+
+User "0..*" -- "0..*" LearningPath : follows
+
+' Individual learner progress for each stage
+User "1" -- "0..*" LearningProgress : has progress
+
+LearningStage "1" -- "0..*" LearningProgress : progress records
+
+' ==================================================
+' EVALUATION AND ATTEMPT HISTORY RELATIONSHIPS
+' ==================================================
+
+User "1" -- "0..*" MissionAttempt : makes
+
+MissionVersion "1" -- "0..*" MissionAttempt : attempted version
+
+MissionAttempt "1" *-- "0..*" ActivityResponse : contains
+
+MissionActivity "1" -- "0..*" ActivityResponse : answered activity
+
+' ==================================================
+' REMEDIAL LEARNING RELATIONSHIPS
+' ==================================================
+
+RemedialRule "0..*" --> "1" RemedialActivity : recommends
+
+RemedialActivity "0..*" -- "0..*" Skill : addresses
+
+RemedialActivity "0..*" -- "0..*" ErrorCategory : addresses
+
+ActivityResponse "0..*" --> "0..1" ErrorCategory : identified error
+
+MissionActivity "0..*" -- "0..*" ErrorCategory : associated errors
+
+' ==================================================
+' SKILLS AND GAMIFICATION RELATIONSHIPS
+' ==================================================
+
+User "0..*" -- "0..*" Skill : demonstrates
+
+Mission "0..*" -- "0..*" Skill : develops
+
+Badge "0..*" -- "0..*" Skill : recognizes
+
+User "1" -- "0..*" RewardAllocation : receives
+
+MissionAttempt "0..1" -- "0..*" RewardAllocation : generates
+
+RewardAllocation "0..*" --> "0..1" Badge : awards
+
+' ==================================================
+' DOMAIN MODEL NOTES
+' ==================================================
+
+note top of User
+Learner, Teacher, and System Administrator
+are represented through role assignments.
+No inheritance is used.
+end note
+
+note top of MissionVersion
+Mission represents the logical mission.
+MissionVersion represents an individual version.
+Historical attempts remain associated
+with the version used at submission.
+end note
+
+note bottom of LearningProgress
+Progress is recorded for each learner
+and learning stage.
+Stage status is learner-specific.
+end note
+
+note bottom of LearningUnitProgress
+Records whether an individual learner
+has viewed a learning unit.
+Viewing content does not establish
+skill achievement.
+end note
+
+note bottom of RemedialActivity
+Each remedial activity must be associated
+with at least one specific Skill
+or ErrorCategory.
+end note
+
+note top of RewardAllocation
+pointsAwarded may be null.
+A badge allocation does not necessarily
+include points.
+end note
+
+note bottom of MissionAttempt
+Repeated attempts are permitted.
+Repeated attempts must not generate
+unlimited points or duplicate badges.
+end note
+@enduml
