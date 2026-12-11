@@ -10,8 +10,8 @@
 \contentsline {section}{\numberline {4}Subsystem Interactions}{6}{section.4}%
 \contentsline {section}{\numberline {5}Main Process: Learner Completes and Submits a Mission}{7}{section.5}%
 \contentsline {section}{\numberline {6}Architectural Package Diagram}{8}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Layer and Package Organization}{8}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Business Package Dependencies}{9}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.1}Five-Layer Architecture and Business Packages}{8}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Dependencies Among Business Packages}{9}{subsection.6.2}%
 \contentsline {section}{\numberline {7}Role-Based Access and Responsibilities}{9}{section.7}%
-\contentsline {section}{\numberline {8}Design Decisions and Assumptions}{9}{section.8}%
+\contentsline {section}{\numberline {8}Design Decisions and Assumptions}{10}{section.8}%
 \contentsline {section}{\numberline {9}Source Basis}{10}{section.9}%
