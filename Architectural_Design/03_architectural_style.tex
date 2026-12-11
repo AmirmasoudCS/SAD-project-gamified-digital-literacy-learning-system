@@ -1,0 +1,516 @@
+
+\documentclass[12pt,a4paper]{article}
+
+% --------------------------------------------------
+% Packages
+% --------------------------------------------------
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{hyperref}
+
+\usetikzlibrary{positioning,arrows.meta,fit,calc}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.3}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue
+}
+
+% --------------------------------------------------
+% Document
+% --------------------------------------------------
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{Software Architecture Design}}\\[6pt]
+    {\large Select and Apply an Architectural Style}\\[12pt]
+    \textbf{Digital Literacy Learning System}
+\end{center}
+
+\section{Select and Apply an Architectural Style}
+
+\subsection{Architectural Style Selection}
+
+The architectural style of the Digital Literacy Learning System
+is selected according to its system type, supporting subsystem
+responsibilities, and previously identified design objectives.
+
+According to the system classification, the overall platform
+is predominantly interactive. Its functional areas also contain
+transformational processing, and the architecture requires a
+supporting object-persistence subsystem.
+
+Chapter 6, Section 6.3.3 and Figure 6-3, provide a mapping
+between common system types and architectural styles. Based
+on this mapping, N-Tier is the primary candidate for the overall
+interactive platform. A Persistence Framework is also appropriate
+for the supporting object-persistence subsystem.
+
+\subsection{Evaluation of Relevant Architectural Styles}
+
+The following alternatives are considered in relation to the
+actual requirements of the Digital Literacy Learning System.
+
+\begin{longtable}{
+    >{\RaggedRight\arraybackslash}p{3.0cm}
+    >{\RaggedRight\arraybackslash}p{4.0cm}
+    >{\RaggedRight\arraybackslash}p{6.0cm}
+}
+\toprule
+\textbf{Architectural Style} &
+\textbf{Relevance} &
+\textbf{Evaluation for This System} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Architectural Style} &
+\textbf{Relevance} &
+\textbf{Evaluation for This System} \\
+\midrule
+\endhead
+
+N-Tier &
+Highly suitable &
+The overall platform is predominantly interactive.
+N-Tier separates the user interface, request handling,
+business functionality, and data management. This
+separation supports maintainability, security, and
+the independent organization of functional responsibilities. \\
+
+Client-Server &
+Relevant, but less comprehensive &
+The browser interface and application services have a
+client-server relationship. However, this style alone
+does not describe the internal separation of the
+application's major responsibilities as clearly as
+N-Tier. \\
+
+Main Program and Subroutines &
+Partially relevant &
+Mission evaluation, remedial recommendation, and reward
+calculation contain transformational processing.
+However, these operations are embedded within
+actor-initiated interactive workflows. Therefore, this
+style is not selected for the overall platform. \\
+
+Persistence Framework &
+Highly suitable for a supporting subsystem &
+The system must store and retrieve accounts, learning
+content, mission definitions, attempts, progress, and
+rewards. A persistence framework can hide storage
+implementation details from the functional areas.
+It complements the selected N-Tier architecture. \\
+
+Event-Driven &
+Not justified by current requirements &
+The SRS does not identify independent, unpredictable
+external event sources or time-critical event handling.
+The main operations are initiated by learners, teachers,
+and administrators. \\
+
+Peer-to-Peer &
+Not applicable &
+The current requirements do not describe a distributed,
+decentralized system in which peers directly coordinate
+with one another. \\
+
+Blackboard &
+Not applicable &
+The system does not contain a heuristic problem-solving
+process requiring independent knowledge sources to
+contribute to a shared solution. \\
+
+\bottomrule
+\end{longtable}
+
+\subsection{Selected Architectural Style}
+
+The selected primary architectural style is
+\textbf{N-Tier Architecture}.
+
+This decision is consistent with the mapping in Chapter 6,
+which associates interactive systems with N-Tier architecture.
+The system's main interactions are initiated by learners,
+teachers, and administrators through a browser-based interface.
+The system processes their requests and returns corresponding
+responses.
+
+N-Tier is appropriate because the system has several distinct
+responsibilities that should not be mixed together:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item Presenting learning materials, missions, feedback,
+    and reports to users.
+    \item Receiving and coordinating requests from the
+    different user interfaces.
+    \item Applying educational rules, evaluating mission
+    submissions, managing learning paths, and calculating
+    rewards.
+    \item Storing and retrieving application data while
+    keeping storage details separate from business logic.
+\end{itemize}
+
+The architecture will use a supporting Persistence Framework
+for the object-persistence responsibility. This is not a
+competing primary style; it is a complementary design for
+the data-management part of the system.
+
+\subsection{Proposed Architectural Layers}
+
+The proposed architecture contains the following logical
+layers.
+
+\subsubsection{Graphical User Interface Layer}
+
+This layer provides the interfaces through which learners,
+teachers, and system administrators interact with the platform.
+
+Its responsibilities include:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item Displaying learning materials and learning paths.
+    \item Providing mission screens and simulated activities.
+    \item Displaying evaluation results, feedback, and hints.
+    \item Showing points, badges, and learner progress.
+    \item Providing interfaces for content, mission, and
+    user management.
+\end{itemize}
+
+\subsubsection{Controller Layer}
+
+The controller layer receives requests from the user interface
+and coordinates the corresponding application operations.
+
+Its responsibilities include:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item Receiving and routing user requests.
+    \item Coordinating operations with the appropriate
+    business functionality.
+    \item Handling request-level validation and response
+    coordination.
+    \item Supporting the enforcement of access restrictions
+    before protected operations are performed.
+\end{itemize}
+
+\subsubsection{Business Objects Layer}
+
+This layer contains the main business responsibilities of
+the Digital Literacy Learning System.
+
+It includes the following functional areas:
+
+\begin{enumerate}[leftmargin=1.5cm]
+    \item User and Role Management.
+    \item Learning Content Management.
+    \item Mission Management.
+    \item Learning Path Management.
+    \item Mission Evaluation and Feedback.
+    \item Remedial Activity Management.
+    \item Gamification and Rewards.
+    \item Progress Tracking and Reporting.
+\end{enumerate}
+
+The transformational operations identified in Step 2 are
+performed within the relevant business responsibilities.
+For example, mission evaluation transforms a learner's
+submission into an evaluation result and feedback.
+Similarly, remedial recommendation and reward calculation
+apply predefined rules to recorded information.
+
+These operations do not require the entire platform to be
+designed as a transformational system.
+
+\subsubsection{Database Layer and Persistence Framework}
+
+This layer provides the storage and retrieval capabilities
+required by the business functionality.
+
+The persistence responsibility hides the underlying storage
+implementation from the other layers and provides operations
+for storing, retrieving, and updating application data.
+
+The stored information includes:
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item User accounts and role assignments.
+    \item Learning units and educational content.
+    \item Mission definitions, activities, and mission versions.
+    \item Mission attempts, submitted responses, and evaluation
+    results.
+    \item Learning paths, stages, and learner progress.
+    \item Remedial activity definitions and recommendation rules.
+    \item Points, badges, and reward allocation records.
+\end{itemize}
+
+The SRS does not mandate a specific database technology.
+Therefore, the proposed architecture defines the logical
+persistence responsibility without selecting a particular
+database management system.
+
+\subsubsection{Network Communication Layer}
+
+The network communication layer provides the communication
+mechanism between the browser-based user interface and the
+application services.
+
+The SRS requires communication between the user interface
+and application services but does not mandate a particular
+communication technology or protocol implementation.
+
+In this architecture, network communication is treated as
+a supporting communication responsibility rather than
+a business-processing component.
+
+\subsection{Architecture Diagram}
+
+Figure~\ref{fig:architecture} presents the proposed logical
+N-Tier architecture of the Digital Literacy Learning System.
+
+\begin{figure}[H]
+\centering
+
+\begin{tikzpicture}[
+    layer/.style={
+        draw,
+        rounded corners,
+        align=center,
+        minimum width=11cm,
+        minimum height=1.15cm,
+        text width=10.5cm,
+        font=\small
+    },
+    arrow/.style={
+        -{Latex[length=3mm]},
+        thick
+    },
+    node distance=0.45cm
+]
+
+\node[layer] (gui) {
+    \textbf{Graphical User Interface Layer}\\
+    Learner Interface \quad
+    Teacher Interface \quad
+    Administrator Interface
+};
+
+\node[layer, below=of gui] (controller) {
+    \textbf{Controller Layer}\\
+    Request Handling, Routing, and Application Coordination
+};
+
+\node[layer, below=of controller] (business) {
+    \textbf{Business Objects Layer}\\
+    User and Role Management \quad
+    Learning Content and Mission Management\\
+    Learning Paths \quad
+    Evaluation and Feedback\\
+    Remedial Activities \quad
+    Gamification \quad
+    Progress and Reporting
+};
+
+\node[layer, below=of business] (persistence) {
+    \textbf{Database Layer / Persistence Framework}\\
+    Data Access, Storage, Retrieval, and Update Operations
+};
+
+\node[layer, below=of persistence] (storage) {
+    \textbf{Persistent Data Storage}\\
+    Accounts, Content, Missions, Attempts, Progress, and Rewards
+};
+
+\draw[arrow] (gui) -- (controller);
+\draw[arrow] (controller) -- (business);
+\draw[arrow] (business) -- (persistence);
+\draw[arrow] (persistence) -- (storage);
+
+\node[
+    draw,
+    rounded corners,
+    align=center,
+    text width=3.4cm,
+    minimum height=1.5cm,
+    font=\small,
+    right=0.8cm of controller
+] (network) {
+    \textbf{Network Communication}\\
+    Browser-to-Application
+    Service Communication
+};
+
+\draw[<->, dashed, thick]
+    (network.west) -- (controller.east);
+
+\draw[<->, dashed, thick]
+    (network.north west) -- (gui.east);
+
+\end{tikzpicture}
+
+\caption{Proposed N-Tier Architecture for the Digital Literacy
+Learning System}
+\label{fig:architecture}
+\end{figure}
+
+The arrows between the main layers represent the direction
+of requests and the corresponding flow of application
+operations. The network communication component supports
+the exchange of requests and responses between the browser
+interface and application services.
+
+The diagram represents logical responsibilities and does
+not prescribe a physical deployment topology.
+
+\subsection{Alignment with Design Objectives}
+
+The selected architecture is intended to support the six
+design objectives identified in Step 1.
+
+\begin{longtable}{
+    >{\RaggedRight\arraybackslash}p{2.1cm}
+    >{\RaggedRight\arraybackslash}p{4.0cm}
+    >{\RaggedRight\arraybackslash}p{6.9cm}
+}
+\toprule
+\textbf{Objective} &
+\textbf{Architectural Support} &
+\textbf{Expected Effect} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Objective} &
+\textbf{Architectural Support} &
+\textbf{Expected Effect} \\
+\midrule
+\endhead
+
+AO-01: Security and Access Control &
+Controller and Business Objects Layers &
+Access restrictions can be enforced before protected
+business operations are performed. User interfaces are
+separated from the underlying access-control responsibilities. \\
+
+AO-02: Data Consistency and Integrity &
+Business Objects and Persistence Layers &
+Business rules are separated from storage operations.
+The persistence responsibility provides a controlled
+way to record mission attempts, results, progress, and
+reward allocations. \\
+
+AO-03: Maintainability and Extensibility &
+Separation of the GUI, Controller, Business Objects,
+and Persistence Layers &
+Changes to learning content, mission rules, evaluation
+criteria, and data storage can be organized within
+their relevant responsibilities, reducing unnecessary
+impact on unrelated parts. \\
+
+AO-04: Performance and Responsiveness &
+Controller, Business Objects, and Persistence Layers &
+The separation of request handling, business processing,
+and data access provides clear locations for performance
+considerations related to page requests, mission evaluation,
+and reporting. \\
+
+AO-05: Usability &
+Graphical User Interface Layer &
+The system can provide role-appropriate interfaces for
+learners, teachers, and administrators while using shared
+application functionality. \\
+
+AO-06: Availability and Reliability &
+Separation of Application and Persistence Responsibilities &
+Application operations and data management have distinct
+responsibilities, making service failure handling and
+data recovery concerns easier to address in later design
+decisions. \\
+
+\bottomrule
+\end{longtable}
+
+The architecture supports these objectives through separation
+of responsibilities. It does not, by itself, guarantee that
+the corresponding quality requirements will be satisfied.
+Detailed mechanisms and verification are considered in the
+subsequent design activities.
+
+\subsection{Technology and Deployment Considerations}
+
+The proposed architecture is technology-independent.
+The SRS does not mandate a particular programming language,
+database management system, framework, or deployment
+platform.
+
+Therefore, the architecture defines logical layers and
+their responsibilities without committing to specific
+implementation technologies.
+
+The proposed N-Tier design can be implemented using
+appropriate technologies selected during a later
+implementation or deployment phase.
+
+\subsection{Conclusion}
+
+N-Tier Architecture is selected as the primary architectural
+style for the Digital Literacy Learning System because the
+overall platform is predominantly interactive and contains
+several distinct responsibilities that benefit from separation.
+
+The architecture consists of a Graphical User Interface
+Layer, Controller Layer, Business Objects Layer, and
+Database Layer supported by a Persistence Framework.
+Network communication supports interaction between the
+browser interface and application services.
+
+Transformational processing is handled within the relevant
+business responsibilities, while the object-persistence
+subsystem is supported by the Persistence Framework.
+An Event-Driven Architecture is not selected because the
+current SRS does not identify a corresponding event-driven
+subsystem.
+
+This proposed architecture provides the structural basis
+for the next step: specifying subsystem functions,
+interfaces, and interaction behavior.
+
+\section*{Source Basis}
+
+\begin{itemize}[leftmargin=1.5cm]
+    \item Chapter 6: Architectural Design, Section 6.3.3,
+    Figure 6-3, printed page 160, and the N-Tier architecture
+    diagram, printed pages 160--162.
+
+    \item Software Requirements Specification:
+    Digital Literacy Learning System, Sections 2.1 and 2.2,
+    describing the product perspective, interfaces, and
+    eight functional areas.
+
+    \item Software Requirements Specification:
+    Sections 3.2--3.6, describing functional requirements,
+    performance requirements, design constraints, software
+    attributes, and data requirements.
+
+    \item Phase 1 Guide for the LLM-Assisted Project Report,
+    Part 3, Step 3, requiring architectural style evaluation,
+    selection, justification, and an architecture diagram.
+
+    \item Determine System or Subsystem Types:
+    Digital Literacy Learning System, Step 2 deliverable.
+\end{itemize}
+
+\end{document}
