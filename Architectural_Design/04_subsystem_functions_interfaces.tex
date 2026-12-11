@@ -432,161 +432,206 @@ missions and does not establish a general rule for additional missions.
 \section{Architectural Package Diagram}
 % --------------------------------------------------
 
-The following package diagram presents the logical organization of the
-architecture. It shows the five architectural layers and the eight
-business packages within the Business Objects Layer.
+The following diagrams present the logical organization of the
+architecture and the dependencies among its business packages.
 
 The arrows represent logical dependencies and coordination
 relationships, not physical network connections or deployment paths.
 
-\subsection{Layer and Package Organization}
+\subsection{Five-Layer Architecture and Business Packages}
+
+Figure~\ref{fig:layer-architecture} shows the five architectural layers.
+The Business Objects Layer contains all eight business packages,
+arranged in two rows to improve readability.
 
 \begin{figure}[H]
 \centering
+
 \begin{tikzpicture}[
     layer/.style={
         draw,
-        rounded corners,
-        minimum width=12.5cm,
-        minimum height=0.8cm,
+        rounded corners=3pt,
+        minimum width=15.2cm,
+        minimum height=0.75cm,
         align=center,
-        font=\small
+        font=\small,
+        fill=gray!8
     },
-    business/.style={
+    package/.style={
         draw,
-        rounded corners,
-        minimum width=3.0cm,
-        minimum height=0.65cm,
+        rounded corners=2pt,
+        minimum width=3.35cm,
+        minimum height=0.72cm,
         align=center,
-        font=\scriptsize
+        font=\scriptsize,
+        fill=white
     },
-    arrow/.style={-{Stealth[length=2mm]}, thick}
+    flow/.style={
+        -{Stealth[length=2.2mm]},
+        thick
+    }
 ]
 
-\node[layer] (gui) at (0,5.5)
+% Top two layers
+\node[layer] (gui) at (0,6.2)
     {\textbf{Graphical User Interface Layer}};
 
-\node[layer] (controller) at (0,4.3)
-    {\textbf{Controller Layer}};
-
-\node[draw, rounded corners, minimum width=13.5cm,
-      minimum height=2.6cm, fit={(0,0.6) (0,3.2)},
-      label={[font=\small]above:\textbf{Business Objects Layer}}]
-      (businesslayer) {};
-
-\node[business] (users) at (-4.8,2.5)
-    {User and Role\\Management};
-
-\node[business] (content) at (-1.6,2.5)
-    {Learning Content\\Management};
-
-\node[business] (mission) at (1.6,2.5)
-    {Mission\\Management};
-
-\node[business] (path) at (4.8,2.5)
-    {Learning Path\\Management};
-
-\node[business] (evaluation) at (-4.8,1.3)
-    {Mission Evaluation\\and Feedback};
-
-\node[business] (remedial) at (-1.6,1.3)
-    {Remedial Activity\\Management};
-
-\node[business] (gamification) at (1.6,1.3)
-    {Gamification\\and Rewards};
-
-\node[business] (progress) at (4.8,1.3)
-    {Progress Tracking\\and Reporting};
-
-\node[layer] (database) at (0,-0.5)
-    {\textbf{Database Layer}};
-
-\node[layer] (network) at (0,6.7)
+\node[layer] (network) at (0,5.0)
     {\textbf{Network Communication Layer}};
 
-\draw[arrow] (gui) -- (controller);
-\draw[arrow] (controller) -- (users);
-\draw[arrow] (controller) -- (content);
-\draw[arrow] (controller) -- (mission);
-\draw[arrow] (controller) -- (path);
-\draw[arrow] (controller) -- (evaluation);
-\draw[arrow] (controller) -- (remedial);
-\draw[arrow] (controller) -- (gamification);
-\draw[arrow] (controller) -- (progress);
+\node[layer] (controller) at (0,3.8)
+    {\textbf{Controller Layer}};
 
-\draw[arrow] (users) -- (database);
-\draw[arrow] (content) -- (database);
-\draw[arrow] (mission) -- (database);
-\draw[arrow] (path) -- (database);
-\draw[arrow] (evaluation) -- (database);
-\draw[arrow] (remedial) -- (database);
-\draw[arrow] (gamification) -- (database);
-\draw[arrow] (progress) -- (database);
+% Business layer boundary
+\begin{scope}[on background layer]
+    \node[
+        draw,
+        rounded corners=4pt,
+        fill=blue!3,
+        minimum width=16.0cm,
+        minimum height=2.65cm
+    ] (business-boundary) at (0,1.45) {};
+\end{scope}
+
+\node[font=\small\bfseries] at (0,2.55)
+    {Business Objects Layer};
+
+% First row of business packages
+\node[package] (user) at (-5.55,1.75)
+    {User and Role\\Management};
+
+\node[package] (content) at (-1.85,1.75)
+    {Learning Content\\Management};
+
+\node[package] (mission) at (1.85,1.75)
+    {Mission\\Management};
+
+\node[package] (path) at (5.55,1.75)
+    {Learning Path\\Management};
+
+% Second row of business packages
+\node[package] (evaluation) at (-5.55,0.75)
+    {Mission Evaluation\\and Feedback};
+
+\node[package] (remedial) at (-1.85,0.75)
+    {Remedial Activity\\Management};
+
+\node[package] (gamification) at (1.85,0.75)
+    {Gamification\\and Rewards};
+
+\node[package] (progress) at (5.55,0.75)
+    {Progress Tracking\\and Reporting};
+
+% Lower layer
+\node[layer] (database) at (0,-0.65)
+    {\textbf{Database Layer}};
+
+% Layer connections
+\draw[flow] (gui.south) -- (network.north);
+\draw[flow] (network.south) -- (controller.north);
+\draw[flow] (controller.south) -- (business-boundary.north);
+\draw[flow] (business-boundary.south) -- (database.north);
 
 \end{tikzpicture}
-\caption{Logical organization of the five architectural layers and
-eight business packages}
+
+\caption{Five-layer architecture and its eight business packages}
+\label{fig:layer-architecture}
 \end{figure}
 
-The Network Communication Layer provides the logical communication
-mechanism for exchanging requests and responses. It is shown as a
-separate architectural layer and does not represent a physical
-deployment boundary.
+The diagram illustrates the logical organization of the layers.
+The Network Communication Layer provides communication between the
+user interface and the application processing components. It does not
+represent a physical deployment boundary.
 
-\subsection{Business Package Dependencies}
+The Controller Layer coordinates operations involving the business
+packages. The Database Layer supports persistent storage and retrieval
+for the business subsystems.
 
-The following diagram focuses on dependencies among the eight business
-packages. These dependencies represent the use of information or
-services provided by another package.
+\subsection{Dependencies Among Business Packages}
+
+Figure~\ref{fig:business-dependencies} presents the principal
+dependencies among the eight business packages.
+
+The packages are arranged to keep the dependency arrows short and
+separate. The User and Role Management package is shown independently
+because its authentication and authorization services are coordinated
+through the Controller Layer.
 
 \begin{figure}[H]
 \centering
+
 \begin{tikzpicture}[
     pkg/.style={
         draw,
-        rounded corners,
-        minimum width=3.1cm,
-        minimum height=0.8cm,
+        rounded corners=3pt,
+        minimum width=3.25cm,
+        minimum height=0.85cm,
         align=center,
-        font=\scriptsize
+        font=\scriptsize,
+        fill=gray!7
     },
-    dep/.style={-{Stealth[length=2mm]}, thick}
+    dep/.style={
+        -{Stealth[length=2mm]},
+        thick
+    }
 ]
 
-\node[pkg] (user) at (0,4.2)
-    {User and Role\\Management};
-
-\node[pkg] (content) at (4.2,4.2)
+% Top row
+\node[pkg] (content) at (-5.0,3.8)
     {Learning Content\\Management};
 
-\node[pkg] (mission) at (8.4,4.2)
+\node[pkg] (mission) at (0,3.8)
     {Mission\\Management};
 
-\node[pkg] (path) at (12.6,4.2)
+\node[pkg] (path) at (5.0,3.8)
     {Learning Path\\Management};
 
-\node[pkg] (evaluation) at (2.1,1.9)
-    {Mission Evaluation\\and Feedback};
+\node[pkg] (user) at (10.0,3.8)
+    {User and Role\\Management};
 
-\node[pkg] (remedial) at (6.3,1.9)
+% Middle row
+\node[pkg] (remedial) at (-5.0,1.2)
     {Remedial Activity\\Management};
 
-\node[pkg] (gamification) at (10.5,1.9)
+\node[pkg] (evaluation) at (0,1.2)
+    {Mission Evaluation\\and Feedback};
+
+\node[pkg] (gamification) at (5.0,1.2)
     {Gamification\\and Rewards};
 
-\node[pkg] (progress) at (14.7,1.9)
+% Bottom row
+\node[pkg] (progress) at (0,-1.4)
     {Progress Tracking\\and Reporting};
 
-\draw[dep] (mission) -- (content);
-\draw[dep] (path) -- (mission);
-\draw[dep] (evaluation) -- (mission);
-\draw[dep] (remedial) -- (evaluation);
-\draw[dep] (gamification) -- (evaluation);
-\draw[dep] (progress) -- (evaluation);
-\draw[dep] (progress) -- (gamification);
+% Mission uses learning content
+\draw[dep] (mission.west) -- (content.east);
+
+% Learning path uses mission information
+\draw[dep] (path.west) -- (mission.east);
+
+% Evaluation uses mission definitions and criteria
+\draw[dep] (evaluation.north) -- (mission.south);
+
+% Remedial rules use evaluation and error information
+\draw[dep] (remedial.east) -- (evaluation.west);
+
+% Rewards use evaluated outcomes
+\draw[dep] (gamification.west) -- (evaluation.east);
+
+% Progress records evaluation outcomes
+\draw[dep] (progress.north) -- (evaluation.south);
+
+% Progress records reward information.
+% The route is placed to the right of the packages.
+\draw[dep]
+    (progress.east)
+    -- ++(1.0,0)
+    |- (gamification.south);
 
 \end{tikzpicture}
-\caption{Logical dependencies among business packages}
+
+\caption{Principal dependencies among business packages}
+\label{fig:business-dependencies}
 \end{figure}
 
 The Controller Layer coordinates the interactions represented above.
@@ -631,7 +676,6 @@ System Administrator
 Manage user accounts and role assignments and perform general system
 administration.
 \\
-
 \bottomrule
 \end{longtable}
 
