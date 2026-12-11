@@ -1,0 +1,97 @@
+
+@startuml
+title Dependencies Among Business Packages
+
+' ==========================================
+' Global layout and appearance
+' ==========================================
+
+top to bottom direction
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 90
+skinparam ranksep 100
+skinparam padding 15
+skinparam defaultTextAlignment center
+skinparam ArrowColor #333333
+skinparam ArrowThickness 1.2
+skinparam ArrowFontSize 10
+skinparam PackageFontSize 13
+skinparam PackageBorderColor #444444
+skinparam PackageBackgroundColor #F8F8F8
+
+' ==========================================
+' Packages
+' ==========================================
+
+package "Learning Content\nManagement" as Content
+
+package "Mission\nManagement" as Mission
+
+package "Learning Path\nManagement" as LearningPath
+
+package "User and Role\nManagement" as UserRole
+
+package "Mission Evaluation\nand Feedback" as Evaluation
+
+package "Remedial Activity\nManagement" as Remedial
+
+package "Gamification\nand Rewards" as Gamification
+
+package "Progress Tracking\nand Reporting" as Progress
+
+' ==========================================
+' Layout constraints
+' Hidden links only control positioning.
+' ==========================================
+
+Content -[hidden]down- Mission
+Mission -[hidden]down- LearningPath
+LearningPath -[hidden]down- UserRole
+
+Evaluation -[hidden]right- Remedial
+Remedial -[hidden]right- Gamification
+
+Mission -[hidden]down- Evaluation
+LearningPath -[hidden]down- Remedial
+UserRole -[hidden]down- Gamification
+
+Evaluation -[hidden]down- Progress
+
+' ==========================================
+' Functional dependencies
+' Dependent package --> Provider package
+' ==========================================
+
+Mission --> Content : uses learning content
+
+LearningPath --> Mission : uses mission information
+
+Evaluation --> Mission : uses mission definitions\nand evaluation criteria
+
+Remedial --> Evaluation : uses evaluation results
+
+Gamification --> Evaluation : uses evaluated results
+
+Progress --> Evaluation : records evaluation results
+
+Progress --> Gamification : records reward information
+
+' ==========================================
+' Access control explanation
+' ==========================================
+
+note right of UserRole
+  Authentication and authorization
+  are coordinated through the
+  Controller Layer.
+
+  No direct dependency between
+  User and Role Management and
+  the other business packages
+  is required.
+end note
+
+@enduml
