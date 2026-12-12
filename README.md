@@ -3,7 +3,7 @@
 A System Analysis and Design project focused on designing a web-based educational platform that helps university students improve their digital literacy through interactive learning content and simulated missions.
 
 **Team Members:**
-- 
+- Fatemeh Alidosti
 - Amirmasoud Mohammadian
 
 ## Project Overview
