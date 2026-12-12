@@ -1,0 +1,17 @@
+\contentsline {section}{\numberline {1}مقدمه}{2}{section.1}%
+\contentsline {section}{\numberline {2}مسئولیت‌های لایه‌های معماری}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}لایه رابط کاربری گرافیکی}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}لایه کنترل‌کننده}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}لایه اشیای کسب‌وکار}{3}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}لایه پایگاه داده}{3}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}لایه ارتباطات شبکه}{4}{subsection.2.5}%
+\contentsline {section}{\numberline {3}مسئولیت‌ها و رابط‌های زیرسیستم‌های کسب‌وکار}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}پوشش حوزه آموزشی}{6}{subsection.3.1}%
+\contentsline {section}{\numberline {4}تعاملات زیرسیستم‌ها}{6}{section.4}%
+\contentsline {section}{\numberline {5}فرایند اصلی: تکمیل و ارسال یک مأموریت توسط یادگیرنده}{7}{section.5}%
+\contentsline {section}{\numberline {6}نمودار بسته‌های معماری}{8}{section.6}%
+\contentsline {subsection}{\numberline {6.1}معماری پنج‌لایه و بسته‌های کسب‌وکار}{8}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}وابستگی‌های میان بسته‌های کسب‌وکار}{9}{subsection.6.2}%
+\contentsline {section}{\numberline {7}دسترسی و مسئولیت‌های مبتنی بر نقش}{9}{section.7}%
+\contentsline {section}{\numberline {8}تصمیمات و فرضیات طراحی}{10}{section.8}%
+\contentsline {section}{\numberline {9}مبنای منابع}{10}{section.9}%
